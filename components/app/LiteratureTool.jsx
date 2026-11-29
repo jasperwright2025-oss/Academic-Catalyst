@@ -7,6 +7,7 @@ import { getTool, runToolRequest, listProjects, searchLiterature, isUnauthorized
 import { risExport, bibtexExport } from "@/lib/tools/references";
 import UnlockBox from "@/components/app/UnlockBox";
 import ReportLink from "@/components/app/ReportLink";
+import RefineBar from "@/components/app/RefineBar";
 
 const MAX_SELECTED = 15;
 const field =
@@ -37,6 +38,7 @@ export default function LiteratureTool({ service }) {
   const router = useRouter();
   const search = useSearchParams();
   const [usage, setUsage] = useState(null);
+  const [refineUsage, setRefineUsage] = useState(null);
   const [runs, setRuns] = useState([]);
   const [projects, setProjects] = useState([]);
   const [projectId, setProjectId] = useState(search.get("project") || "");
@@ -58,6 +60,7 @@ export default function LiteratureTool({ service }) {
     getTool("literature-review")
       .then((d) => {
         setUsage(d.usage);
+        setRefineUsage(d.refine_usage || null);
         setRuns(d.runs || []);
       })
       .catch((err) => (isUnauthorized(err) ? router.push("/login") : setError(err.message)));
@@ -274,7 +277,7 @@ export default function LiteratureTool({ service }) {
             {runs.map((r) => (
               <li key={r.id || r.created_at}>
                 <button type="button" onClick={() => setResult(r)} className="w-full rounded-lg px-2 py-1.5 text-left text-sm hover:bg-paper">
-                  <span className="font-medium">{r.input?.topic}</span>{" "}
+                  <span className="font-medium">{r.input?.instruction ? `Revised: ${r.input.instruction}` : r.input?.topic}</span>{" "}
                   <span className="text-xs text-muted">{r.output?.papers?.length || 0} studies · {new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
                 </button>
               </li>
@@ -283,7 +286,20 @@ export default function LiteratureTool({ service }) {
         </section>
       )}
 
-      {result?.output && <LiteratureResult run={result} />}
+      {result?.output && (
+        <>
+          <LiteratureResult run={result} />
+          <div className="mt-6">
+            <RefineBar slug="literature-review" run={result} usage={refineUsage}
+              onRefined={(run, u) => {
+                setResult(run);
+                setRefineUsage(u);
+                setRuns((r) => [run, ...r].slice(0, 10));
+                setTimeout(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth" }), 50);
+              }} />
+          </div>
+        </>
+      )}
     </main>
   );
 }

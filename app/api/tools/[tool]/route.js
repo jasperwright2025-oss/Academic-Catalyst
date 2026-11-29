@@ -2,7 +2,7 @@ import { isAiLimitError, alertAiLimit, AI_PAUSED_MESSAGE } from "@/lib/generatio
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { TOOL_KEYS, toolUsage } from "@/lib/tools/limits";
+import { TOOL_KEYS, toolUsage, refineUsage } from "@/lib/tools/limits";
 import { runTool, ToolOutputError } from "@/lib/tools/run";
 import { WebSearchUnavailableError } from "@/lib/generation/claude";
 import { sampleSizes } from "@/lib/tools/sampleSize";
@@ -148,7 +148,8 @@ export async function GET(request, { params }) {
     .limit(10);
 
   const shown = (runs || []).map((r) => limitRun({ ...r, tool }, usage.unlimited));
-  return NextResponse.json({ usage, runs: shown });
+  const refine_usage = await refineUsage(createAdminClient(), user.id, tool);
+  return NextResponse.json({ usage, refine_usage, runs: shown });
 }
 
 /**
