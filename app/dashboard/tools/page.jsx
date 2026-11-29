@@ -10,6 +10,13 @@ export default function ToolsPage() {
       <p className="mt-2 max-w-2xl text-ink-soft">
         Four steps that prepare your research project. Each one carries forward into the next, and into your full proposal.
       </p>
+      <Link href="/dashboard/ask" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-brand/30 bg-mint/50 px-6 py-5 hover:border-brand">
+        <span>
+          <span className="block font-semibold text-ink">Not sure where to start, or have a different question?</span>
+          <span className="text-sm text-ink-soft">Ask anything in plain words. Attach your documents, get checked sources, and keep refining.</span>
+        </span>
+        <span className="rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white">Ask a question</span>
+      </Link>
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {TOOLS.map((t) => (
           <div key={t.slug} className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-6">

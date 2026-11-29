@@ -8,6 +8,7 @@ import { logout, getBillingStatus } from "@/lib/api/client";
 
 const NAV = [
   { href: "/dashboard", label: "Home", icon: "M3 11l9-8 9 8M5 10v10h14V10" },
+  { href: "/dashboard/ask", label: "Ask a question", icon: "M4 5h16v11H9l-5 4zM9 9h6M9 12h4" },
   { href: "/dashboard/write", label: "Write a document", icon: "M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" },
   { href: "/dashboard/write#history", label: "My documents", icon: "M7 3h7l5 5v13H7zM14 3v5h5" },
   { href: "/dashboard/tools", label: "Tools", icon: "M14 7l3-3 3 3-3 3M4 20l9-9M7 4v6M4 7h6" },
