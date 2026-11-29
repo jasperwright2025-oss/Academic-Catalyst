@@ -9,6 +9,7 @@ import LiteratureTool from "@/components/app/LiteratureTool";
 import UnlockBox from "@/components/app/UnlockBox";
 import ReportLink from "@/components/app/ReportLink";
 import TopicResult from "@/components/app/TopicResult";
+import RefineBar from "@/components/app/RefineBar";
 
 const LIVE = ["topic-validator", "smart-objectives", "literature-review", "methodology"];
 const LEVELS = ["Master's", "PhD", "Undergraduate", "Postgraduate diploma", "Professional or workplace study"];
@@ -29,6 +30,7 @@ function ToolPage() {
   const service = serviceBySlug(slug);
 
   const [usage, setUsage] = useState(null);
+  const [refineUsage, setRefineUsage] = useState(null);
   const [runs, setRuns] = useState([]);
   const [projects, setProjects] = useState([]);
   const [projectId, setProjectId] = useState(search.get("project") || "");
@@ -56,6 +58,7 @@ function ToolPage() {
     getTool(slug)
       .then((d) => {
         setUsage(d.usage);
+        setRefineUsage(d.refine_usage || null);
         setRuns(d.runs || []);
       })
       .catch((err) => (isUnauthorized(err) ? router.push("/login") : setError(err.message)));
@@ -274,7 +277,7 @@ function ToolPage() {
                   <li key={r.id || r.created_at}>
                     <button type="button" onClick={() => { setResult(r); setTimeout(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth" }), 50); }}
                       className="w-full rounded-lg px-2 py-1.5 text-left text-sm text-ink hover:bg-paper">
-                      <span className="line-clamp-1 font-medium">{r.input?.topic}</span>
+                      <span className="line-clamp-1 font-medium">{r.input?.instruction ? `Revised: ${r.input.instruction}` : r.input?.topic}</span>
                       <span className="text-xs text-muted">{new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
                     </button>
                   </li>
@@ -294,6 +297,15 @@ function ToolPage() {
           ) : (
             <ObjectivesResult run={result} />
           )}
+          <div className="mt-6">
+            <RefineBar slug={slug} run={result} usage={refineUsage}
+              onRefined={(run, u) => {
+                setResult(run);
+                setRefineUsage(u);
+                setRuns((r) => [run, ...r].slice(0, 10));
+                setTimeout(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth" }), 50);
+              }} />
+          </div>
         </section>
       )}
     </main>
