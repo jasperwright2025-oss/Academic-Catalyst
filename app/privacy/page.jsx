@@ -76,8 +76,8 @@ export default function PrivacyPage() {
           items={[
             "Supabase: our database and sign-in provider. Your account, documents and payment records are stored there. The database is currently hosted in Sweden.",
             "Vercel: hosts the website and the server code.",
-            "Anthropic: the artificial intelligence provider. The topic, background and other content you submit are sent to Anthropic to generate your document. Anthropic's commercial terms state that it may not train its models on this content, and it keeps API inputs and outputs only for a limited period under its published policy.",
-            "Web search: while preparing a proposal or report, the AI may search the web to find and confirm real sources. Search queries are based on your research topic.",
+            "Anthropic: the artificial intelligence provider. The topic, background, questions, uploaded documents and other content you submit are sent to Anthropic to generate your document or answer your question. Saved conversations and their documents stay in your account until you delete them. Anthropic's commercial terms state that it may not train its models on this content, and it keeps API inputs and outputs only for a limited period under its published policy.",
+            "Web search: while preparing a proposal, report or answer, the AI may search the web to find and confirm real sources. Search queries are based on your research topic or question. The titles of cited works are checked against the OpenAlex scholarly database.",
             "Payment providers: Pesapal handles card payments when enabled. Mobile money payments are made directly to our mobile money number. USDT payments are made on the public TRON blockchain, where transfers are visible to anyone.",
           ]}
         />

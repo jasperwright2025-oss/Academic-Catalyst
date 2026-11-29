@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getTool, runToolRequest, listProjects, searchLiterature, isUnauthorized, isLimitReached } from "@/lib/api/client";
-import { risExport, bibtexExport } from "@/lib/tools/references";
+import { risExport, bibtexExport, CITATION_STYLES, formatReference, formatInText } from "@/lib/tools/references";
 import UnlockBox from "@/components/app/UnlockBox";
 import ReportLink from "@/components/app/ReportLink";
 import RefineBar from "@/components/app/RefineBar";
@@ -310,14 +310,27 @@ function LiteratureResult({ run }) {
   const papers = o.papers || [];
   const byKey = Object.fromEntries(papers.map((p) => [p.key, p]));
 
+  // Citation style: APA 7th by default. Free previews hold only APA citations, so they stay in APA.
+  const [chosenStyle, setStyle] = useState("apa");
+  const style = limited ? "apa" : chosenStyle;
+  const number = (key) => Number(String(key).replace(/\D/g, "")) || 0;
+  const inner = (p) =>
+    style === "apa" ? p.citation : style === "ieee" ? `[${number(p.key)}]` : formatInText(p, style).replace(/^\(|\)$/g, "");
+
   // Replaces [P1; P3] keys with in-text citations built from the database records.
   const cite = (text) =>
     String(text || "").replace(/\[(P\d+(?:\s*[;,]\s*P\d+)*)\]/g, (_, keys) => {
-      const list = keys.split(/\s*[;,]\s*/).map((k) => byKey[k]?.citation).filter(Boolean);
-      return list.length ? `(${list.join("; ")})` : "";
+      const list = keys.split(/\s*[;,]\s*/).map((k) => byKey[k] && inner(byKey[k])).filter(Boolean);
+      if (!list.length) return "";
+      return style === "ieee" ? list.join(", ") : `(${list.join("; ")})`;
     });
 
-  const references = limited ? [] : papers.map((p) => p.reference).filter(Boolean).sort((a, b) => a.localeCompare(b));
+  const references = limited
+    ? []
+    : style === "ieee"
+    ? [...papers].sort((a, b) => number(a.key) - number(b.key)).map((p) => `[${number(p.key)}] ${formatReference(p, "ieee")}`)
+    : papers.map((p) => (style === "apa" ? p.reference : formatReference(p, style))).filter(Boolean).sort((a, b) => a.localeCompare(b));
+  const styleLabel = CITATION_STYLES.find((x) => x.key === style)?.label || "APA 7th";
   const hidden = o.hidden || {};
   const proposalHref = `/dashboard/write?project=${run.project_id || ""}`;
 
@@ -363,7 +376,7 @@ function LiteratureResult({ run }) {
             <tbody>
               {(o.matrix || []).map((m) => (
                 <tr key={m.key} className="align-top">
-                  <td className="border-b border-[#F0F0EA] px-2 py-2.5 font-semibold text-ink">{byKey[m.key]?.citation || m.key}</td>
+                  <td className="border-b border-[#F0F0EA] px-2 py-2.5 font-semibold text-ink">{byKey[m.key] ? inner(byKey[m.key]) : m.key}</td>
                   <td className="border-b border-[#F0F0EA] px-2 py-2.5">{m.aim}</td>
                   <td className="border-b border-[#F0F0EA] px-2 py-2.5">{m.method}</td>
                   <td className="border-b border-[#F0F0EA] px-2 py-2.5">{m.setting_sample}</td>
@@ -396,7 +409,15 @@ function LiteratureResult({ run }) {
         </div>
       ) : (
         <div className="rounded-2xl border border-line bg-white p-6">
-          <h3 className="font-bold">References (APA 7th)</h3>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-bold">References ({styleLabel})</h3>
+            <label className="flex items-center gap-2 text-sm">
+              <span className="text-muted">Citation style</span>
+              <select value={style} onChange={(e) => setStyle(e.target.value)} className="rounded-lg border border-[#C9CCC4] bg-white px-2 py-1.5">
+                {CITATION_STYLES.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
+              </select>
+            </label>
+          </div>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed">
             {references.map((r) => <li key={r} className="pl-6 -indent-6"><Italics text={r} /></li>)}
           </ul>
