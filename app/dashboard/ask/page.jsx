@@ -14,8 +14,9 @@ const EXAMPLES = [
   "What theories explain why small businesses adopt mobile money?",
   "Compare purposive and snowball sampling for a qualitative study of health workers",
   "What does recent evidence say about school feeding and attendance in East Africa?",
-  "Summarise my uploaded chapter and list its weakest arguments",
+  "Give me critical feedback on my attached chapter, as my supervisor would",
 ];
+const FEEDBACK_PROMPT = "Give me honest, critical feedback on my attached document, as a demanding supervisor would. What should I fix first?";
 const WAIT = ["Reading your question", "Searching for evidence", "Checking the sources", "Writing the answer"];
 
 const LABELS = {
@@ -369,6 +370,11 @@ function Workspace() {
           )}
 
           <div ref={bottom} className="sticky bottom-0 mt-6 rounded-2xl border border-line bg-white/95 p-4 backdrop-blur">
+            {(pendingDocs.length > 0 || chat?.documents?.length > 0) && !busy && !text && (
+              <button type="button" onClick={() => setText(FEEDBACK_PROMPT)} className="mb-3 mr-2 rounded-full border border-brand px-4 py-1.5 text-sm font-semibold text-brand hover:bg-mint">
+                Get critical feedback on my document
+              </button>
+            )}
             {lastAssistant?.meta?.kind === "clarify" && !busy && (
               <button type="button" onClick={() => send("Go ahead with your defaults.")} className="mb-3 rounded-full border border-brand px-4 py-1.5 text-sm font-semibold text-brand hover:bg-mint">
                 Go ahead with the defaults

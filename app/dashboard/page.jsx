@@ -215,7 +215,7 @@ export default function DashboardHome() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-3">
             {TOOLS.map((t) => (
-              <Link key={t.slug} href="/dashboard/tools" className="flex min-h-24 flex-col gap-1.5 rounded-2xl border border-line bg-white p-4 hover:border-[#C9CCC4]">
+              <Link key={t.slug} href={t.app || "/dashboard/tools"} className="flex min-h-24 flex-col gap-1.5 rounded-2xl border border-line bg-white p-4 hover:border-[#C9CCC4]">
                 <span className="text-[15px] font-semibold leading-snug">{t.name}</span>
                 <span className="text-[13px] text-muted">{t.status === "soon" ? "Opening soon" : t.price}</span>
               </Link>
