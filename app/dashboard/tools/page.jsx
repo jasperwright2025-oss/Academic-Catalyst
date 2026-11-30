@@ -18,7 +18,7 @@ export default function ToolsPage() {
         <span className="rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white">Ask a question</span>
       </Link>
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        {TOOLS.map((t) => (
+        {TOOLS.filter((t) => t.step).map((t) => (
           <div key={t.slug} className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-6">
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand">
               Step {t.step}

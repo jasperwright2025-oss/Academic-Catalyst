@@ -49,6 +49,10 @@ export default function HomePage() {
               </Link>
             </div>
             <p className="mt-4 text-sm text-muted">Free account. Free topic and objective checks every month, and a free proposal preview.</p>
+            <Link href="/tools/research-assistant" className="mt-5 inline-flex items-center gap-2 rounded-full bg-sand px-4 py-2 text-sm font-semibold text-[#7A4A0C] hover:bg-[#FBE7C6]">
+              <span className="rounded-full bg-amber px-2 py-0.5 text-xs text-ink">New</span>
+              Get critical feedback on a chapter you have already written →
+            </Link>
           </div>
 
           <div className="min-w-0 flex-[1_1_420px]">
@@ -88,6 +92,63 @@ export default function HomePage() {
           </p>
           <div className="mt-8">
             <VideoEmbed id="sGeh3ZX-kvg" poster="/demo-poster.jpg" title="How to write a research proposal in 5 steps with Academic Catalyst" />
+          </div>
+        </section>
+
+
+        {/* New: research assistant and feedback on finished work */}
+        <section id="new">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-start gap-12 px-6 py-20 sm:py-24">
+            <div className="min-w-0 flex-[1_1_460px]">
+              <p className="text-[13px] font-semibold uppercase tracking-wider text-brand">New · Research Assistant</p>
+              <h2 className="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-[44px]">Ask anything. Get the feedback a supervisor would give.</h2>
+              <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft">
+                Not every question fits a form. Type yours in plain words, or attach a chapter, proposal or report you have finished and ask
+                what is weak. You get an honest read, with every point tied to your own document.
+              </p>
+              <ul className="mt-7 space-y-3.5 text-[15px] leading-relaxed">
+                {[
+                  ["Critical feedback on finished work", "What works, what is weak, and the three things to fix first."],
+                  ["Sources you can trust", "Each one labelled: checked in a scholarly database, found in a web search, or not confirmed."],
+                  ["It asks before it guesses", "Up to three short questions when a detail matters, or tell it to go ahead."],
+                  ["Change any result", "Every planning tool now takes requests such as \"use three objectives only\"."],
+                  ["Your citation style", "APA 7th, Harvard, Chicago, MLA or IEEE."],
+                ].map(([title, body]) => (
+                  <li key={title} className="flex items-start gap-3">
+                    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" className="mt-0.5 flex-none">
+                      <circle cx="10" cy="10" r="9" fill="#E7EEFA" />
+                      <path d="M6 10.5l2.5 2.5L14 7.5" fill="none" stroke="#1F4FA8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span><span className="font-semibold text-ink">{title}.</span> {body}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link href="/register" className="rounded-full bg-brand px-6 py-4 font-semibold text-white transition hover:bg-brand-dark">Try it free</Link>
+                <Link href="/tools/research-assistant" className="font-semibold text-brand hover:text-brand-dark">How it works →</Link>
+                <span className="text-sm text-muted">10 free questions a month</span>
+              </div>
+            </div>
+
+            <div className="min-w-0 flex-[1_1_400px] rounded-[20px] border border-line bg-white p-6 shadow-[0_24px_48px_-32px_rgba(16,32,58,0.35)]">
+              <p className="text-[13px] font-semibold uppercase tracking-wider text-muted">Feedback on a chapter · Example</p>
+              <div className="mt-4 ml-auto max-w-[85%] rounded-2xl bg-ink px-4 py-3 text-sm text-white">
+                Here is my Chapter 1 [Chapter1.docx]. Be honest: what would my supervisor criticise?
+              </div>
+              <div className="mt-4 rounded-2xl border border-line bg-paper p-4 text-sm leading-relaxed text-ink-soft">
+                <p className="font-semibold text-ink">Overall: a clear topic, but the problem statement does not yet show a gap.</p>
+                <p className="mt-2"><span className="font-semibold text-ink">Fix first:</span></p>
+                <ol className="mt-1 list-decimal space-y-1 pl-5">
+                  <li>Your problem statement describes the situation but never says what is unknown [D1].</li>
+                  <li>Objective 3 asks about attitudes, but your methods only count transactions [D1].</li>
+                  <li>Two figures have no source. Add one or remove them.</li>
+                </ol>
+                <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                  <span className="rounded-full bg-sand px-2.5 py-1 font-semibold text-[#7A4A0C]">Your document</span>
+                  <span className="rounded-full bg-mint px-2.5 py-1 font-semibold text-brand-dark">Checked: scholarly record</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

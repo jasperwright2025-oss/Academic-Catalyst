@@ -16,7 +16,9 @@ export const metadata = {
 };
 
 const QUESTIONS = [
-  ["What is free?", "Every account gets one free proposal preview: the introduction and objectives in full, with the rest unlocked by a single purchase or a plan. The four tools each allow three free uses a month, and you can run one Topic validator check without an account."],
+  ["What is free?", "Every account gets one free proposal preview: the introduction and objectives in full, with the rest unlocked by a single purchase or a plan. The four planning tools each allow three free uses and two free changes a month, the Research Assistant answers 10 free questions a month, and you can run one Topic validator check without an account."],
+  ["Can it give feedback on work I have already written?", "Yes. Attach your chapter, proposal or report in the Research Assistant and ask for critical feedback: you get what works, what is weak and what to fix first, with each point tied to your document. For a full written report with a scorecard, a check of your references and likely panel questions, choose Review my draft, which uses a proposal credit."],
+  ["What if a tool result is not quite right?", "Ask for a change in your own words, such as \"use three objectives only\" or \"focus on secondary schools\". You get a revised result with a note on what changed, and the newest version carries into your proposal."],
   ["How do I pay?", "By MTN or Airtel mobile money, or by USDT. Your credits appear once the payment is confirmed."],
   ["What does a single purchase include?", "One complete document of that type at your academic level, unlocked in full with a formatted Word download."],
   ["Why do prices differ by level?", "An undergraduate proposal is shorter and needs fewer sources than a master's or PhD proposal, so it costs less to prepare. A credit for a higher level also covers a lower one."],
