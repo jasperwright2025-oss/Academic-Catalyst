@@ -357,6 +357,16 @@ function Workspace() {
                     {m.meta?.kind === "clarify" && <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand">A few quick questions first</p>}
                     <Markdown text={m.content} anchorPrefix={`src-${m.id || "new"}`} />
                     {m.meta?.doc_note && <p className="mt-3 rounded-xl bg-sand px-4 py-2.5 text-sm text-[#7A4A0C]">{m.meta.doc_note}</p>}
+                    {m.meta?.offer === "write" && (
+                      <div className="mt-4 rounded-xl border-2 border-brand/30 bg-mint/50 p-4 text-sm">
+                        <p className="font-semibold text-ink">Need the complete document?</p>
+                        <p className="mt-1 text-ink-soft">
+                          Complete my draft keeps your own text and fills the gaps, marking every new section. A Research Proposal is written in full,
+                          with every reference checked, and exported to Word.
+                        </p>
+                        <Link href="/dashboard/write" className="mt-3 inline-block rounded-full bg-brand px-5 py-2.5 font-semibold text-white hover:bg-brand-dark">See the options</Link>
+                      </div>
+                    )}
                     <Sources message={m} style={style} />
                   </article>
                 )

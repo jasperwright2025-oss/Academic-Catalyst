@@ -172,7 +172,7 @@ export async function POST(request) {
     .insert([
       // Explicit times keep the question before its answer when both are saved together.
       { chat_id: chat.id, user_id: user.id, role: "user", content: message, meta: {}, created_at: now },
-      { chat_id: chat.id, user_id: user.id, role: "assistant", content: result.reply, meta: { kind: result.kind, sources: result.sources, doc_note: docNote }, created_at: new Date(Date.parse(now) + 1).toISOString() },
+      { chat_id: chat.id, user_id: user.id, role: "assistant", content: result.reply, meta: { kind: result.kind, sources: result.sources, doc_note: docNote, offer: result.offer }, created_at: new Date(Date.parse(now) + 1).toISOString() },
     ])
     .select("id, role, content, meta, created_at");
   if (saveErr) console.error("Message save error:", saveErr);
@@ -181,7 +181,7 @@ export async function POST(request) {
     chat: { id: chat.id, title: chat.title, project_id: chat.project_id, citation_style: chat.citation_style, documents: publicDocs(chat.documents) },
     messages: saved || [
       { role: "user", content: message, meta: {}, created_at: now },
-      { role: "assistant", content: result.reply, meta: { kind: result.kind, sources: result.sources, doc_note: docNote }, created_at: now },
+      { role: "assistant", content: result.reply, meta: { kind: result.kind, sources: result.sources, doc_note: docNote, offer: result.offer }, created_at: now },
     ],
     usage: await askUsage(admin, user.id),
   });
