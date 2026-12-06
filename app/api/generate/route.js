@@ -142,7 +142,7 @@ export async function POST(request) {
     let previewMode = false;
     if (action_type === 'generate_proposal') {
       if (!paid) {
-        if ((sub.free_previews_used ?? 0) >= FREE_PREVIEW_LIMIT) {
+        if ((sub.free_previews_used ?? 0) >= FREE_PREVIEW_LIMIT + (sub.bonus_previews ?? 0)) {
           return NextResponse.json(
             {
               error: 'PAYWALL_TRIGGERED',

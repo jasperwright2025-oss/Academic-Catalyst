@@ -58,7 +58,7 @@ export async function GET() {
     const proposals = summary.proposal.total;
     const dissertations = summary.dissertation.total;
     const simulations = summary.simulation.total;
-    const previewsRemaining = Math.max(0, FREE_PREVIEW_LIMIT - (sub?.free_previews_used ?? 0));
+    const previewsRemaining = Math.max(0, FREE_PREVIEW_LIMIT + (sub?.bonus_previews ?? 0) - (sub?.free_previews_used ?? 0));
 
     const isEnterprise = tier === "consultant_enterprise";
     const hasDataSuite = tier === "data_suite" || isEnterprise;
