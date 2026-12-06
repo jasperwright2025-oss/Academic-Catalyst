@@ -23,6 +23,7 @@ export default function SiteFooter() {
           items={[
             ["Pricing", "/pricing"],
             ["Blog", "/blog"],
+            ["Responsible use", "/responsible-use"],
             ["Privacy Policy", "/privacy"],
             ["Terms of Service", "/terms"],
             [`Contact: ${LEGAL.contactEmail}`, `mailto:${LEGAL.contactEmail}`],
