@@ -1,4 +1,5 @@
 "use client";
+import ShareScore from "@/components/app/ShareScore";
 
 const VERDICT = {
   ready: ["Ready to go", "bg-mint text-brand-dark"],
@@ -8,7 +9,8 @@ const VERDICT = {
 
 // The Topic validator result. Used in the dashboard and for the one free check on /tools/topic-validator.
 // onUseTitle is optional: without it the "Use this title" links are hidden.
-export default function TopicResult({ run, onUseTitle }) {
+// signedIn adds the student's referral code to the share link.
+export default function TopicResult({ run, onUseTitle, signedIn = false }) {
   const o = run.output;
   const [label, tone] = VERDICT[o.verdict] || VERDICT.refine;
   return (
@@ -82,6 +84,7 @@ export default function TopicResult({ run, onUseTitle }) {
         </div>
       </div>
       {o.next_step && <p className="rounded-2xl border border-line bg-white px-6 py-4 text-sm"><span className="font-semibold">Next: </span>{o.next_step}</p>}
+      <ShareScore output={o} signedIn={signedIn} />
     </div>
   );
 }

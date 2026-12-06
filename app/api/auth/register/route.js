@@ -2,12 +2,13 @@ import { createClient } from '../../../../lib/supabase/server';
 import { createClient as createAdminClient } from '@supabase/supabase-js';
 import { NextResponse } from 'next/server';
 import { verifyTurnstile } from '@/lib/captcha';
+import { recordReferral } from '@/lib/referrals';
 
 export async function POST(request) {
   const supabase = await createClient();
 
   try {
-    const { email, password, full_name, turnstile_token, invite_code } = await request.json();
+    const { email, password, full_name, turnstile_token, invite_code, referral_code } = await request.json();
 
     if (!email || !password) {
       return NextResponse.json({ error: 'BAD_REQUEST', message: 'Email and password are required.' }, { status: 400 });
@@ -73,6 +74,9 @@ export async function POST(request) {
       is_custom: false,
     });
     if (voiceError) console.error('Voice profile provisioning error:', voiceError.message);
+
+    // 5b. Referral: a friend's share link brought this person here (6 Dec 2026).
+    await recordReferral(adminSupabase, userId, referral_code);
 
     // 6. Invite link: one free full proposal (any level). Each code works once and expires.
     let invited = false;

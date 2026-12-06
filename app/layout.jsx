@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import UtmTracker from "@/components/UtmTracker";
+import RefCapture from "@/components/RefCapture";
 import { SITE } from "@/lib/site/content";
 
 export const metadata = {
@@ -27,6 +28,7 @@ export default function RootLayout({ children }) {
         {children}
         <Analytics />
         <UtmTracker />
+        <RefCapture />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@ import { isAiLimitError, alertAiLimit, AI_PAUSED_MESSAGE } from "@/lib/generatio
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { rewardReferral } from "@/lib/referrals";
 import { TOOL_KEYS, toolUsage, refineUsage } from "@/lib/tools/limits";
 import { runTool, ToolOutputError } from "@/lib/tools/run";
 import { WebSearchUnavailableError } from "@/lib/generation/claude";
@@ -310,6 +311,8 @@ export async function POST(request, { params }) {
     .select("id, project_id, input, output, created_at")
     .single();
   if (runErr) console.error("Tool run save error:", runErr);
+  // A referred student's first real use earns the friend who shared the link a free preview.
+  if (run) await rewardReferral(admin, user.id);
 
   if (projectId) {
     const changes = { updated_at: new Date().toISOString() };
