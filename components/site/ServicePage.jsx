@@ -74,8 +74,43 @@ export default function ServicePage({ service: s }) {
               ))}
             </ol>
             {s.note && <p className="mt-8 max-w-3xl text-sm text-muted">{s.note}</p>}
+            {s.group === "services" && (
+              <p className="mt-4 max-w-3xl text-sm text-muted">
+                Before you use any full document, read{" "}
+                <Link href="/responsible-use" className="font-semibold text-brand">how to use Academic Catalyst responsibly</Link>.
+              </p>
+            )}
           </div>
         </section>
+
+        {s.faq?.length > 0 && (
+          <section className="mx-auto max-w-6xl px-6 pt-20">
+            <div className="max-w-3xl">
+              <h2 className="font-serif text-4xl font-medium tracking-tight">Questions students ask</h2>
+              <div className="mt-6 divide-y divide-line border-y border-line">
+                {s.faq.map(([q, a]) => (
+                  <details key={q} className="group py-5">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
+                      {q}
+                      <span aria-hidden="true" className="text-brand transition group-open:rotate-45">+</span>
+                    </summary>
+                    <p className="mt-3 leading-relaxed text-ink-soft">{a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+                }).replace(/</g, "\\u003c"),
+              }}
+            />
+          </section>
+        )}
 
         <section className="mx-auto max-w-6xl px-6 py-20">
           {next ? (
