@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { sendEmail } from "@/lib/email";
+import { adminEmails } from "@/lib/admin";
 import { MOMO_PROVIDER_LIST, MOMO_WINDOW_MS, isMomoRef, momoCreatedMs, cleanTransactionId } from "@/lib/payments/momo";
 
 export const runtime = "nodejs";
@@ -52,7 +54,7 @@ export async function POST(request) {
       .eq("user_id", user.id)
       .in("provider", MOMO_PROVIDER_LIST)
       .eq("status", "pending")
-      .select("tx_ref");
+      .select("tx_ref, product_key, amount, currency, provider");
 
     if (error) {
       // A transaction ID can only ever be used for one order.
@@ -69,6 +71,30 @@ export async function POST(request) {
         { error: "NOT_FOUND", message: "This order was not found, or it was already submitted." },
         { status: 404 }
       );
+    }
+
+    // Tell the owner at once, so a paying student is not left waiting until the next daily check.
+    // Order details only: no customer name, email or phone number.
+    const row = updated[0];
+    const to = process.env.ALERT_EMAIL || adminEmails()[0];
+    if (to) {
+      const network = row.provider === "momo-mtn" ? "MTN" : "Airtel";
+      await sendEmail({
+        to,
+        subject: `[Academic Catalyst] Payment waiting for approval: ${row.currency} ${row.amount} (${network})`,
+        text: [
+          "A student has submitted a mobile money payment and is waiting for access.",
+          "",
+          `Order: ${row.tx_ref}`,
+          `Product: ${row.product_key}`,
+          `Amount: ${row.currency} ${row.amount}`,
+          `Network: ${network}`,
+          `Transaction ID given: ${transactionId}`,
+          "",
+          "Check the money arrived on the merchant line, then approve or reject it here:",
+          "https://academic-catalyst.app/admin/payments",
+        ].join("\n"),
+      }).catch(() => false);
     }
 
     return NextResponse.json({ success: true, state: "awaiting_review" });
