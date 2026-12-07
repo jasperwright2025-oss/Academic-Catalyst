@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AI_PAUSED_MESSAGE } from "@/lib/generation/aiLimit";
+import { LEGAL } from "@/lib/legal";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 20;
@@ -25,7 +26,11 @@ async function openAlexReachable() {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 4000);
   try {
-    const res = await fetch("https://api.openalex.org/works?per-page=1&select=id", {
+    // Same access as the real literature search: contact address plus the API key when set.
+    // Without them OpenAlex refuses requests from Vercel's shared addresses with 429.
+    const params = new URLSearchParams({ "per-page": "1", select: "id", mailto: LEGAL.contactEmail });
+    if (process.env.OPENALEX_API_KEY) params.set("api_key", process.env.OPENALEX_API_KEY);
+    const res = await fetch(`https://api.openalex.org/works?${params}`, {
       signal: controller.signal,
       cache: "no-store",
     });
