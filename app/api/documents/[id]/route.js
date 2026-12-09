@@ -3,6 +3,25 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { buildPreview } from "@/lib/documents/preview";
 import { splitClarity } from "@/lib/documents/clarity";
+import { PRODUCTS, singleProductKey } from "@/lib/payments/catalog";
+import { normaliseLevel, SHORT_LEVEL_LABELS } from "@/lib/payments/levels";
+import { ugxPerUsd, ugxAmount } from "@/lib/payments/momo";
+
+// Dissertation price shown in the "Next step: your dissertation" box on an unlocked proposal
+// (decision of 8 Dec 2026). Read from the catalog, the same source /pricing uses; nothing is charged here.
+function dissertationOffer(doc) {
+  if (doc.document_type !== "proposal") return null;
+  if (String(doc.research_topic || "").startsWith("Review: ")) return null; // draft review reports
+  try {
+    const level = normaliseLevel(doc.academic_level);
+    const usd = PRODUCTS[singleProductKey("dissertation", level)]?.amount;
+    if (!usd) return null;
+    const rate = ugxPerUsd();
+    return { level, levelLabel: SHORT_LEVEL_LABELS[level], usd, ugx: rate ? ugxAmount(usd, rate) : null };
+  } catch {
+    return null;
+  }
+}
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +57,7 @@ export async function GET(request, { params }) {
     const { data: doc, error } = await supabase
       .from("documents")
       .select(
-        "id, document_type, research_topic, target_institution, generated_content, is_unlocked, created_at"
+        "id, document_type, research_topic, target_institution, generated_content, is_unlocked, created_at, academic_level"
       )
       .eq("id", id)
       .eq("user_id", user.id)
@@ -54,7 +73,7 @@ export async function GET(request, { params }) {
     if (!doc) return notFound();
 
     if (doc.is_unlocked) {
-      return NextResponse.json({ success: true, document: doc, locked: false });
+      return NextResponse.json({ success: true, document: doc, locked: false, dissertation_offer: dissertationOffer(doc) });
     }
 
     // Locked: generated_content only holds the preview. Add the list of locked section titles.

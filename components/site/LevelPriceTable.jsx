@@ -55,7 +55,7 @@ export default function LevelPriceTable({ placesLeft = null }) {
           </thead>
           <tbody className="divide-y divide-line">
             {ROWS.map(([kind, name]) => (
-              <tr key={kind}>
+              <tr key={kind} id={kind === "dissertation" ? "dissertation" : undefined}>
                 <td className="px-5 py-4 font-semibold">{name}</td>
                 {LEVELS.map((l) => {
                   const cap = WORD_ALLOWANCE[kind]?.[l];

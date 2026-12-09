@@ -31,6 +31,7 @@ import FileUpload from "@/components/app/FileUpload";
 import ReportLink from "@/components/app/ReportLink";
 import { splitClarity } from "@/lib/documents/clarity";
 import CoverDetailsPanel from "@/components/CoverDetailsPanel";
+import DissertationNextStep from "@/components/app/DissertationNextStep";
 import { PRODUCTS, singleProductKey } from "@/lib/payments/catalog";
 import { LEVELS, DEFAULT_LEVEL, LEVEL_LABELS, WORD_ALLOWANCE, KIND_FOR_ACTION } from "@/lib/payments/levels";
 
@@ -1192,8 +1193,9 @@ function LockedPreview({ text, sections, totalWords, canUseCredit, unlocking, on
   );
 }
 
-function DocumentModal({ docId, onClose, onUnauthorized, onChanged, onPaywall, canUseCredit }) {
+function DocumentModal({ docId, onClose, onUnauthorized, onChanged, onPaywall, canUseCredit, launchEligible }) {
   const [doc, setDoc] = useState(null);
+  const [dissertationOffer, setDissertationOffer] = useState(null);
   const [locked, setLocked] = useState(false);
   const [lockedMeta, setLockedMeta] = useState({ sections: [], totalWords: null });
   const [unlocking, setUnlocking] = useState(false);
@@ -1211,6 +1213,7 @@ function DocumentModal({ docId, onClose, onUnauthorized, onChanged, onPaywall, c
         if (!active) return;
         setDoc(res.document);
         setLocked(Boolean(res.locked));
+        setDissertationOffer(res.locked ? null : res.dissertation_offer || null);
         setLockedMeta({ sections: res.locked_sections || [], totalWords: res.total_words || null });
       } catch (err) {
         if (!active) return;
@@ -1333,6 +1336,9 @@ function DocumentModal({ docId, onClose, onUnauthorized, onChanged, onPaywall, c
               Print
             </button>
           </div>
+        )}
+        {doc && !locked && doc.is_unlocked && (
+          <DissertationNextStep offer={dissertationOffer} launchEligible={launchEligible} />
         )}
       </div>
     </div>
@@ -2381,6 +2387,7 @@ export default function DashboardPage() {
       {viewDocId && (
         <DocumentModal
           docId={viewDocId}
+          launchEligible={Boolean(billing?.launch_offer?.eligible)}
           onClose={() => setViewDocId(null)}
           onUnauthorized={goToLogin}
           onChanged={() => {
