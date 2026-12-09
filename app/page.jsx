@@ -186,6 +186,7 @@ export default function HomePage() {
                 </span>
                 <span className="font-serif text-2xl font-medium leading-tight">{s.name}</span>
                 <span className="text-[15px] leading-relaxed text-ink-soft">{s.short}</span>
+                {s.authorship && <span className="text-sm leading-relaxed text-muted">{s.authorship}</span>}
                 <span className="mt-auto text-sm font-semibold text-brand">{s.price}</span>
               </Link>
             ))}

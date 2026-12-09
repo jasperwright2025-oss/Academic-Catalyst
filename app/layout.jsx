@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site/content";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name}: research proposals with verified references`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.name}: research proposals with checked references`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   openGraph: { title: SITE.name, description: SITE.description, url: SITE.url, siteName: SITE.name, type: "website" },
   // Google Search Console ownership check: set GOOGLE_SITE_VERIFICATION in Vercel to the token Google gives.

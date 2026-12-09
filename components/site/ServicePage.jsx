@@ -25,6 +25,7 @@ export default function ServicePage({ service: s }) {
             </p>
             <h1 className="mt-3 font-serif text-5xl font-medium leading-[1.06] tracking-tight sm:text-[56px]">{s.headline}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{s.intro}</p>
+            {s.authorship && <p className="mt-3 max-w-xl text-sm font-semibold text-ink-soft">{s.authorship}</p>}
             {freeCheck ? (
               <div className="mt-8">
                 <FreeTopicCheck />

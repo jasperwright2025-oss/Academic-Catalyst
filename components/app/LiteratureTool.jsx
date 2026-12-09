@@ -404,7 +404,7 @@ function LiteratureResult({ run }) {
         <div className="rounded-2xl border border-line bg-white p-6">
           <h3 className="font-bold">References</h3>
           <p className="mt-2 text-[15px] text-ink-soft">
-            🔒 {hidden.references || papers.length} verified references, in APA 7th edition, are included in your full research proposal.
+            🔒 {hidden.references || papers.length} checked references, in APA 7th edition, are included in your full research proposal.
           </p>
         </div>
       ) : (

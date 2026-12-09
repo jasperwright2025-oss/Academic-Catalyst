@@ -4,12 +4,24 @@ import { ugxPerUsd, ugxAmount } from "@/lib/payments/momo";
 import Link from "next/link";
 import { availableSamples } from "@/lib/site/samples";
 import { LAUNCH_OFFER, launchPrice } from "@/lib/payments/launchOffer";
+import { serviceBySlug } from "@/lib/site/content";
+
+const SERVICE_AUTHORSHIP = {
+  "research-proposal": serviceBySlug("research-proposal")?.authorship,
+  dissertation: serviceBySlug("dissertation")?.authorship,
+};
 
 const ROWS = [
   ["proposal", "Research proposal"],
   ["simulation", "Practice Data Pack"],
   ["dissertation", "Dissertation draft report"],
 ];
+
+// Authorship line on paid documents (decision of 8 Dec 2026); the Practice Data Pack keeps "Not for submission".
+const AUTHORSHIP = {
+  proposal: SERVICE_AUTHORSHIP["research-proposal"],
+  dissertation: SERVICE_AUTHORSHIP.dissertation,
+};
 
 // What each level is written to, in plain words (matches lib/payments/levels.js).
 const WHAT_YOU_GET = {
@@ -56,7 +68,10 @@ export default function LevelPriceTable({ placesLeft = null }) {
           <tbody className="divide-y divide-line">
             {ROWS.map(([kind, name]) => (
               <tr key={kind} id={kind === "dissertation" ? "dissertation" : undefined}>
-                <td className="px-5 py-4 font-semibold">{name}</td>
+                <td className="px-5 py-4 font-semibold">
+                  {name}
+                  {AUTHORSHIP[kind] && <span className="mt-1 block text-xs font-normal text-muted">{AUTHORSHIP[kind]}</span>}
+                </td>
                 {LEVELS.map((l) => {
                   const cap = WORD_ALLOWANCE[kind]?.[l];
                   return (
