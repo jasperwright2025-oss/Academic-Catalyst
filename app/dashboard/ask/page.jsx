@@ -17,6 +17,9 @@ const EXAMPLES = [
   "Give me critical feedback on my attached chapter, as my supervisor would",
 ];
 const FEEDBACK_PROMPT = "Give me honest, critical feedback on my attached document, as a demanding supervisor would. What should I fix first?";
+// The server reads at most this many characters of a question (app/api/ask/route.js).
+const QUESTION_CHARS = 4000;
+const COUNT_FROM = 3500;
 const WAIT = ["Reading your question", "Searching for evidence", "Checking the sources", "Writing the answer"];
 
 const LABELS = {
@@ -401,9 +404,9 @@ function Workspace() {
               </div>
             )}
             <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-              <textarea rows={2} maxLength={4000} value={text} onChange={(e) => setText(e.target.value)} disabled={busy} className={field}
+              <textarea rows={2} maxLength={QUESTION_CHARS} value={text} onChange={(e) => setText(e.target.value)} disabled={busy} className={field}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
-                placeholder={messages.length ? "Ask a follow-up, challenge a point, or ask for a change" : "Type your question"} aria-label="Your question" />
+                placeholder={messages.length ? "Ask a follow-up, challenge a point, or ask for a change" : "Type your question"} aria-label="Your question" aria-describedby="question-length" />
               <div className="flex shrink-0 gap-2">
                 <input ref={fileInput} type="file" accept={ACCEPTED} multiple onChange={addFiles} className="hidden" />
                 <button type="button" onClick={() => fileInput.current?.click()} disabled={busy || reading} title="Attach Word, PDF or Excel files"
@@ -415,6 +418,16 @@ function Workspace() {
                 </button>
               </div>
             </form>
+            <div id="question-length">
+              {text.length >= COUNT_FROM && (
+                <p className="mt-2 text-xs text-muted">{text.length.toLocaleString("en-GB")} of {QUESTION_CHARS.toLocaleString("en-GB")} characters</p>
+              )}
+              {text.length >= QUESTION_CHARS && (
+                <p role="status" className="mt-2 rounded-xl bg-sand px-4 py-3 text-sm text-[#7A4A0C]">
+                  Your text has reached the 4,000-character limit, so anything after this point is left out. To get feedback on a longer piece, attach it as a Word or PDF file.
+                </p>
+              )}
+            </div>
             <div aria-live="polite">
               {error && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error} <ReportLink error={error} topic="tools" /></p>}
               {limitHit && (
