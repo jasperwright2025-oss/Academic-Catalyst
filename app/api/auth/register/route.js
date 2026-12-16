@@ -1,8 +1,9 @@
 import { createClient } from '../../../../lib/supabase/server';
 import { createClient as createAdminClient } from '@supabase/supabase-js';
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { verifyTurnstile } from '@/lib/captcha';
 import { recordReferral } from '@/lib/referrals';
+import { notifyNewAccount } from '@/lib/notifyNewAccount';
 
 export async function POST(request) {
   const supabase = await createClient();
@@ -57,6 +58,11 @@ export async function POST(request) {
       full_name,
     });
     if (profileError) console.error('Profile provisioning error:', profileError.message);
+
+    // 3b. Tell the owner about the new account, after the reply is sent so sign-up is never held up.
+    if (!profileError) {
+      after(() => notifyNewAccount({ email: authData.user.email, fullName: full_name, createdAt: authData.user.created_at }));
+    }
 
     // 4. Provision a standard default Free Tier subscription record
     const { error: subscriptionError } = await adminSupabase.from('subscriptions').insert({
