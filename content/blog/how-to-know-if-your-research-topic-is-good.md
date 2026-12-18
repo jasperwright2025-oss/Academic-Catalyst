@@ -104,9 +104,9 @@ This shows you have done the groundwork and lets your supervisor spend the meeti
 
 ## Check your topic for free
 
-The free [Topic Validator](https://academic-catalyst.app/services/topic-validator) runs these same four checks. Paste your topic and it gives a score out of five for clarity, originality, relevance and feasibility, with reasons, the closest published studies it can find, with links, and three sharper titles to choose from. You get three free checks a month.
+The free [Topic Validator](https://academic-catalyst.app/tools/topic-validator) runs these same four checks. Paste your topic and it gives a score out of five for clarity, originality, relevance and feasibility, with reasons, the closest published studies it can find, with links, and three sharper titles to choose from. You can run one check without an account. A free account gives you three checks a month.
 
-Treat the result as a second opinion, not a verdict. You still make the choices, and your supervisor and your department's guidelines have the final word. When your topic holds up, the free [SMART Objectives Builder](https://academic-catalyst.app/services/smart-objectives) helps you turn it into a general objective and specific objectives.
+Treat the result as a second opinion, not a verdict. You still make the choices, and your supervisor and your department's guidelines have the final word. When your topic holds up, the free [SMART Objectives Builder](https://academic-catalyst.app/tools/smart-objectives) helps you turn it into a general objective and specific objectives.
 
 ## Frequently asked questions
 

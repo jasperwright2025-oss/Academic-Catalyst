@@ -14,10 +14,10 @@ This page sets out what you get at each level, what it costs, and what you still
 
 You do not need to pay to find out whether Academic Catalyst helps you. Four planning tools are free:
 
-- the [Topic Validator](https://academic-catalyst.app/services/topic-validator), which tests whether your topic is focused enough to research;
-- the [SMART Objectives Builder](https://academic-catalyst.app/services/smart-objectives), which turns a broad aim into a general objective, specific objectives and research questions;
-- the [Literature Review Assistant](https://academic-catalyst.app/services/literature-review), which finds and groups published studies on your topic;
-- the [Methodology Builder](https://academic-catalyst.app/services/methodology), which matches a design, sample and analysis to your objectives.
+- the [Topic Validator](https://academic-catalyst.app/tools/topic-validator), which tests whether your topic is focused enough to research;
+- the [SMART Objectives Builder](https://academic-catalyst.app/tools/smart-objectives), which turns a broad aim into a general objective, specific objectives and research questions;
+- the [Literature Review Assistant](https://academic-catalyst.app/tools/literature-review), which finds and groups published studies on your topic;
+- the [Methodology Builder](https://academic-catalyst.app/tools/methodology), which matches a design, sample and analysis to your objectives.
 
 You also get one free proposal preview, so you can see the opening pages of a proposal on your own topic before you buy.
 
