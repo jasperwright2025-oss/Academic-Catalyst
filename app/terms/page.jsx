@@ -115,7 +115,7 @@ export default function TermsPage() {
         />
       </LegalSection>
 
-      <LegalSection title="10. Refunds">
+      <LegalSection id="refunds" title="10. Refunds">
         <p>
           Documents are produced and unlocked immediately, and generating them has a real cost, so payments for
           documents that have been generated or unlocked are normally not refundable. You can ask for a refund, or for

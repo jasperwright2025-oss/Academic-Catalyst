@@ -35,7 +35,7 @@ export default function PrivacyPage() {
             "What we create for you: the proposals, simulated data packages and reports generated for your account, and the previews and documents saved in your history.",
             "Payment records: what you bought, the amount, the date, and the status of the payment. For mobile money we record the transaction ID you enter. For USDT we record the blockchain transaction ID and amount. For cards, the card payment page is run by our payment provider, and we do not receive or store your card number.",
             "Usage records: when you unlock, download, copy or print a document. We keep these to prevent fraud and to check refund requests.",
-            "Technical information: standard server records such as your IP address, browser type and the time of each request, kept by our hosting provider for security and troubleshooting. We use cookies only to keep you signed in.",
+            "Technical information: standard server records such as your IP address, browser type and the time of each request, kept by our hosting provider for security and troubleshooting. We use cookies only to keep you signed in. If you arrive through one of our campaign links, your browser keeps the campaign name for that tab only, so we can tell which posts bring visitors.",
           ]}
         />
         <p>
@@ -76,9 +76,12 @@ export default function PrivacyPage() {
           items={[
             "Supabase: our database and sign-in provider. Your account, documents and payment records are stored there. The database is currently hosted in Sweden.",
             "Vercel: hosts the website and the server code.",
+            "Vercel Web Analytics: counts page visits and actions such as running a tool, signing up or starting a payment, so we can see how the service is used. It does not use cookies and does not identify you by name or email address.",
+            "Cloudflare Turnstile: checks that a person, not an automated program, is signing up or using the free topic check. Cloudflare receives technical information from your browser, such as your IP address and browser details, for this check only.",
+            "Resend: sends the service's emails, such as account notices, replies to your help requests and messages from our support address. It receives your email address and the content of each message.",
             "Anthropic: the artificial intelligence provider. The topic, background, questions, uploaded documents and other content you submit are sent to Anthropic to generate your document or answer your question. Saved conversations and their documents stay in your account until you delete them. Anthropic's commercial terms state that it may not train its models on this content, and it keeps API inputs and outputs only for a limited period under its published policy.",
             "Web search: while preparing a proposal, report or answer, the AI may search the web to find and confirm real sources. Search queries are based on your research topic or question. The titles of cited works are checked against the OpenAlex scholarly database.",
-            "Payment providers: Pesapal handles card payments when enabled. Mobile money payments are made directly to our mobile money number. USDT payments are made on the public TRON blockchain, where transfers are visible to anyone.",
+            "Payment providers: Flutterwave handles card payments when enabled, and receives the card and payment details you enter on its payment page. Mobile money payments are made directly to our mobile money number. USDT payments are made on the public TRON blockchain, where transfers are visible to anyone.",
           ]}
         />
         <p>
@@ -135,7 +138,7 @@ export default function PrivacyPage() {
       <LegalSection title="10. Cookies">
         <p>
           We use only the cookies that are necessary to keep you signed in. We do not use advertising or tracking
-          cookies.
+          cookies. Our analytics does not use cookies.
         </p>
       </LegalSection>
 

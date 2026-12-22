@@ -26,6 +26,7 @@ export default function SiteFooter() {
             ["Responsible use", "/responsible-use"],
             ["Privacy Policy", "/privacy"],
             ["Terms of Service", "/terms"],
+            ["Refund policy", "/terms#refunds"],
             [`Contact: ${LEGAL.contactEmail}`, `mailto:${LEGAL.contactEmail}`],
             ["WhatsApp: +256 784 335 273", whatsappHref()],
           ]}
