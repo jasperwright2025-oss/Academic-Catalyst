@@ -38,7 +38,7 @@ export default function SiteFooter() {
             ["Terms of Service", "/terms"],
             ["Refund policy", "/terms#refunds"],
             [`Contact: ${LEGAL.contactEmail}`, `mailto:${LEGAL.contactEmail}`],
-            ["WhatsApp: +256 784 335 273", whatsappHref()],
+            ["WhatsApp: +256 702 944 752", whatsappHref()],
           ]}
         />
       </div>
