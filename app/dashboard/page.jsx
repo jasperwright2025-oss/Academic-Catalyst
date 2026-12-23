@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { getBillingStatus, getActiveJob, listDocuments, waitForJob, isUnauthorized } from "@/lib/api/client";
 import { TOOLS } from "@/lib/site/content";
 import InviteRedeem from "@/components/app/InviteRedeem";
+import InviteFriends from "@/components/app/InviteFriends";
 
 // Invite codes issued in Nov 2026 expire at the end of 5 Dec (EAT).
 const INVITES_OPEN_UNTIL = new Date("2026-12-05T21:00:00Z");
@@ -143,6 +144,9 @@ export default function DashboardHome() {
           </div>
         ))}
       </div>
+
+      {/* Personal invite link (referrals) */}
+      <InviteFriends />
 
       {/* Document being written */}
       {job && (

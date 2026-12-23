@@ -4,7 +4,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import JourneyTabs from "@/components/site/JourneyTabs";
 import PlanGrid from "@/components/site/PlanGrid";
 import VideoEmbed from "@/components/site/VideoEmbed";
-import { SITE, SERVICES, JOURNEY, SINGLE_PRICES, serviceHref } from "@/lib/site/content";
+import { SITE, SERVICES, JOURNEY, SINGLE_PRICES, SOCIAL, YOUTUBE_SHORTS, serviceHref } from "@/lib/site/content";
 
 const EXAMPLE_SCORES = [
   ["Clarity", 4],
@@ -92,6 +92,29 @@ export default function HomePage() {
           </p>
           <div className="mt-8">
             <VideoEmbed id="sGeh3ZX-kvg" poster="/demo-poster.jpg" title="How to write a research proposal in 5 steps with Academic Catalyst" />
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-line bg-white px-6 py-5">
+            <p className="min-w-0 flex-[1_1_260px] text-[15px] leading-relaxed text-ink-soft">
+              <span className="font-semibold text-ink">See how it works in under a minute.</span> Short videos on objectives, sampling,
+              literature gaps and more, plus weekly tips on our channels.
+            </p>
+            <a
+              href={YOUTUBE_SHORTS}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
+            >
+              Watch the short videos
+            </a>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+              {SOCIAL.filter((s) => s.name !== "YouTube").map((s) => (
+                <li key={s.name}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

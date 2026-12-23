@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { TOOLS, FULL_SERVICES, serviceHref, whatsappHref } from "@/lib/site/content";
+import { TOOLS, FULL_SERVICES, SOCIAL, serviceHref, whatsappHref } from "@/lib/site/content";
 import WhatsAppButton from "./WhatsAppButton";
 import { LEGAL } from "@/lib/legal";
 
@@ -15,6 +15,16 @@ export default function SiteFooter() {
             <span className="font-serif text-xl font-semibold">Academic Catalyst</span>
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-muted">Research support for postgraduates and professionals.</p>
+          <p className="mt-6 text-[13px] font-semibold uppercase tracking-wider text-ink">Follow us</p>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {SOCIAL.map((s) => (
+              <li key={s.name}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-brand">
+                  {s.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <FooterList title="Tools" items={TOOLS.map((s) => [s.name, serviceHref(s)])} />
         <FooterList title="Services" items={FULL_SERVICES.map((s) => [s.name, serviceHref(s)])} />
