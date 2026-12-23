@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import ShareScore from "@/components/app/ShareScore";
 
 const VERDICT = {
@@ -10,7 +11,8 @@ const VERDICT = {
 // The Topic validator result. Used in the dashboard and for the one free check on /tools/topic-validator.
 // onUseTitle is optional: without it the "Use this title" links are hidden.
 // signedIn adds the student's referral code to the share link.
-export default function TopicResult({ run, onUseTitle, signedIn = false }) {
+// previewHref, when given, shows the free proposal preview button above the other next steps.
+export default function TopicResult({ run, onUseTitle, signedIn = false, previewHref }) {
   const o = run.output;
   const [label, tone] = VERDICT[o.verdict] || VERDICT.refine;
   return (
@@ -34,6 +36,15 @@ export default function TopicResult({ run, onUseTitle, signedIn = false }) {
           ))}
         </div>
       </div>
+
+      {previewHref && (
+        <div className="rounded-2xl border border-line bg-white p-6">
+          <Link href={previewHref} className="inline-block rounded-full bg-brand px-6 py-4 font-semibold text-white transition hover:bg-brand-dark">
+            See a free preview of your introduction and objectives on this topic
+          </Link>
+          <p className="mt-3 text-sm text-ink-soft">Free: see the first pages before you pay anything.</p>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-6">
         <div className="min-w-0 flex-[1_1_360px] rounded-2xl bg-mint p-6">

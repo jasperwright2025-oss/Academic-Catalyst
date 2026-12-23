@@ -291,7 +291,7 @@ function ToolPage() {
       {result?.output && (
         <section id="result" className="mt-8 scroll-mt-6">
           {slug === "topic-validator" ? (
-            <TopicResult run={result} signedIn onUseTitle={(title) => router.push(`/dashboard/tools/smart-objectives?project=${result.project_id || ""}&topic=${encodeURIComponent(title)}`)} />
+            <TopicResult run={result} signedIn previewHref={result.project_id ? `/dashboard/write?project=${result.project_id}` : "/dashboard/write"} onUseTitle={(title) => router.push(`/dashboard/tools/smart-objectives?project=${result.project_id || ""}&topic=${encodeURIComponent(title)}`)} />
           ) : slug === "methodology" ? (
             <MethodologyResult run={result} />
           ) : (

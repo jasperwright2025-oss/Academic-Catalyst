@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 
 const LEVELS = ["Master's", "PhD", "Undergraduate", "Postgraduate diploma", "Professional or workplace study"];
 const REGISTER_HREF = "/register?from=topic-validator";
+const PREVIEW_REGISTER_HREF = "/register?from=topic-validator-preview";
 const field =
   "mt-1.5 w-full rounded-xl border border-[#C9CCC4] bg-white px-3.5 py-3 text-[15px] text-ink outline-none focus:border-brand focus:ring-2 focus:ring-[#BFE0D6] disabled:opacity-60";
 
@@ -83,7 +84,7 @@ export default function FreeTopicCheck() {
   if (result) {
     return (
       <div id="free-check-result" className="space-y-6">
-        <TopicResult run={result} />
+        <TopicResult run={result} previewHref={PREVIEW_REGISTER_HREF} />
         {registerButton}
       </div>
     );
