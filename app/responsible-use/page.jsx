@@ -29,7 +29,7 @@ const YOU_DO = [
 ];
 
 const PRACTITIONERS = [
-  "Get the author's permission before you upload someone else's work, and remove names and personal details that are not needed.",
+  "Get permission from the author, the person who wrote the work, before you upload it. Tell them it will be processed by an AI service, and remove names and personal details that are not needed.",
   "Use a review to prepare your own feedback. The judgement, and any mark, must be yours.",
   "Label worked examples and practice data clearly when you teach with them, so that no one takes them for real findings.",
   "Tell clients and funders how the draft was prepared where their rules or your contract ask for it, and check every source and figure before you deliver.",

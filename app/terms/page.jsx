@@ -64,7 +64,8 @@ export default function TermsPage() {
           items={[
             "follow the academic integrity and research ethics rules of your institution, funder and professional body, and not present the service's output as your own work where those rules do not allow it;",
             "never present simulated data as real field data, and never use the service to invent or falsify research findings;",
-            "have the right and, where needed, the participants' consent and ethics approval to submit any data, transcripts, notes or other people's drafts, and anonymise personal details before you submit them;",
+            "have the right and, where needed, the participants' consent and ethics approval to submit any data, transcripts or notes, and anonymise personal details before you submit them;",
+            "get the author's permission before you upload work written by someone else, such as a student's draft, tell them it will be processed by an artificial intelligence service, and remove names and personal details that are not needed;",
             "not use the service for anything unlawful, harmful, harassing or misleading;",
             "not share your account, resell the service, copy it, scrape it, or try to break or bypass its security or limits; and",
             "not misuse the free preview, for example by opening several accounts to get more previews.",
