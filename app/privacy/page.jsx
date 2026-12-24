@@ -81,7 +81,7 @@ export default function PrivacyPage() {
             "Resend: sends the service's emails, such as account notices, replies to your help requests and messages from our support address. It receives your email address and the content of each message.",
             "Anthropic: the artificial intelligence provider. The topic, background, questions, uploaded documents and other content you submit are sent to Anthropic to generate your document or answer your question. Saved conversations and their documents stay in your account until you delete them. Anthropic's commercial terms state that it may not train its models on this content, and it keeps API inputs and outputs only for a limited period under its published policy.",
             "Web search: while preparing a proposal, report or answer, the AI may search the web to find and confirm real sources. Search queries are based on your research topic or question. The titles of cited works are checked against the OpenAlex scholarly database.",
-            "Payment providers: Flutterwave handles card payments when enabled, and receives the card and payment details you enter on its payment page. Mobile money payments are made directly to our mobile money number. USDT payments are made on the public TRON blockchain, where transfers are visible to anyone.",
+            "Payment providers: card payments are not yet available. When they are, a licensed card payment provider will run the card payment page and receive the card details you enter there; we will name it here before card payments start. Mobile money payments are made directly to our mobile money number. USDT payments are made on the public TRON blockchain, where transfers are visible to anyone.",
           ]}
         />
         <p>
