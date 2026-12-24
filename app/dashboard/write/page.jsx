@@ -55,7 +55,7 @@ const ACTIONS = [
   {
     value: "improve_draft",
     label: "Review or complete my draft",
-    description: "Upload the proposal you have started. Get a detailed supervisor-style review, or have the missing sections written around your own text.",
+    description: "Upload a proposal you have started, or one you are supervising with the author's permission. Get a detailed supervisor-style review, or have the missing sections of your own draft written around your text.",
     paywall: "tier_1",
   },
   {
@@ -103,7 +103,7 @@ function singleOffer(kind, level) {
 const MONTHLY_PLANS = [
   { key: "proposal_architect", name: "Proposal Architect", price: 70, blurb: "5 proposals every month, at any level." },
   { key: "data_suite", name: "Data Suite", price: 110, blurb: "5 proposals at any level, plus Practice Data Packs." },
-  { key: "consultant_enterprise", name: "Consultant Enterprise", price: 400, blurb: "Unlimited proposals, 3 dissertation drafts and practice data, at any level." },
+  { key: "consultant_enterprise", name: "Consultant Enterprise", price: 400, blurb: "Unlimited proposals and draft reviews, 3 dissertation drafts and practice data, at any level." },
 ];
 
 // Whether the user can get a document of this kind and level without paying again.
@@ -1943,7 +1943,7 @@ export default function DashboardPage() {
               {action === "improve_draft" && (
                 <div role="radiogroup" aria-label="What should we do with your draft?" className="grid gap-3 sm:grid-cols-2">
                   {[
-                    ["review", "Review my draft", "A supervisor-style report: verdict, scorecard, section-by-section feedback, reference check, literature to add and a prioritised action plan. Your proposal is not rewritten."],
+                    ["review", "Review my draft", "A supervisor-style report: verdict, scorecard, section-by-section feedback, reference check, literature to add and a prioritised action plan. The proposal is not rewritten. Suits your own draft or one you are supervising."],
                     ["complete", "Complete my draft", "Your own text is kept. Missing and thin sections are written to match it, and every new section is clearly marked so you can check and adapt it."],
                   ].map(([value, title, text]) => (
                     <button

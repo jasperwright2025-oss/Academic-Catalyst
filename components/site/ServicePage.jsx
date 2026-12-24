@@ -87,7 +87,7 @@ export default function ServicePage({ service: s }) {
         {s.faq?.length > 0 && (
           <section className="mx-auto max-w-6xl px-6 pt-20">
             <div className="max-w-3xl">
-              <h2 className="font-serif text-4xl font-medium tracking-tight">Questions students ask</h2>
+              <h2 className="font-serif text-4xl font-medium tracking-tight">Questions people ask</h2>
               <div className="mt-6 divide-y divide-line border-y border-line">
                 {s.faq.map(([q, a]) => (
                   <details key={q} className="group py-5">

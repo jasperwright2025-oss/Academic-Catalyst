@@ -15,6 +15,7 @@ const EXAMPLES = [
   "Compare purposive and snowball sampling for a qualitative study of health workers",
   "What does recent evidence say about school feeding and attendance in East Africa?",
   "Give me critical feedback on my attached chapter, as my supervisor would",
+  "I supervise this student. What should I raise about the attached proposal?",
 ];
 const FEEDBACK_PROMPT = "Give me honest, critical feedback on my attached document, as a demanding supervisor would. What should I fix first?";
 // The server reads at most this many characters of a question (app/api/ask/route.js).
