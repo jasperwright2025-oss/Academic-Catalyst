@@ -78,7 +78,7 @@ A student working on one study usually needs only single purchases. If you prepa
 | --- | --- | --- |
 | Proposal Architect | $70 | 5 proposals or draft reviews |
 | Data Suite | $110 | 5 proposals or draft reviews, plus Practice Data Packs |
-| Consultant Enterprise | $400 | Unlimited proposals and draft reviews, 3 dissertation drafts and practice data |
+| Consultant Enterprise | $400 | Unlimited proposals and draft reviews, 3 dissertation drafts a month and practice data |
 
 ## How to pay
 

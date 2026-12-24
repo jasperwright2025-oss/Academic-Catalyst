@@ -348,7 +348,7 @@ function Workspace() {
                 ))}
               </div>
               <p className="mt-4 text-sm text-muted">
-                You can attach Word, PDF or Excel files and ask about them. Your documents stay private to your account and are sent to our AI provider only to answer your questions.
+                You can attach Word, PDF or Excel files and ask about them. Your documents stay private to your account and are sent to our AI provider only to answer your questions. If someone else wrote the work, get their permission first.
               </p>
             </div>
           ) : (

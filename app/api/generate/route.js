@@ -109,6 +109,14 @@ export async function POST(request) {
       );
     }
 
+    // The user must confirm that the draft is theirs, or that its author agreed to the upload (Terms, section 5).
+    if (DRAFT_ACTIONS.includes(action_type) && body.upload_permission !== true) {
+      return NextResponse.json(
+        { error: 'PERMISSION_REQUIRED', message: "Please confirm that this is your own work, or that its author agreed to you uploading it." },
+        { status: 400 }
+      );
+    }
+
     if (action_type === 'compile_dissertation' && !uploaded_field_data?.trim()) {
       return NextResponse.json(
         { error: 'BAD_REQUEST', message: 'uploaded_field_data is required for compile_dissertation.' },
@@ -275,6 +283,7 @@ export async function POST(request) {
       const title = input.research_topic || clip(firstLine, 180);
       input.research_topic = action_type === 'review_draft' ? `Review: ${title}` : title;
       input.draft_title = title;
+      input.upload_permission = true; // kept with the job as a record of the confirmation
     }
 
     // A project from the planning tools: its title, objectives and methodology go into the proposal.
