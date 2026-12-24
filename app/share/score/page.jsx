@@ -17,7 +17,7 @@ function imageQuery(scores, verdict) {
 export async function generateMetadata({ searchParams }) {
   const { scores, verdict } = readScores(await searchParams);
   const title = "How does your research topic score?";
-  const description = "A friend checked their topic for clarity, originality, relevance and feasibility. Check yours free in about two minutes.";
+  const description = "A colleague checked their topic for clarity, originality, relevance and feasibility. Check yours free in about two minutes.";
   const image = `${SITE.url}/share/score/image?${imageQuery(scores, verdict)}`;
   return {
     title,
@@ -38,10 +38,10 @@ export default async function ShareScorePage({ searchParams }) {
       <main className="mx-auto max-w-3xl px-6 pb-24 pt-14 sm:pt-20">
         <p className="text-[13px] font-semibold uppercase tracking-wider text-brand">Topic Validator</p>
         <h1 className="mt-3 font-serif text-5xl font-medium leading-[1.06] tracking-tight">
-          {valid ? "A friend checked their research topic." : "Check your research topic."}
+          {valid ? "A colleague checked their research topic." : "Check your research topic."}
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-          Every topic is tested on four things supervisors look for. Here is how theirs scored.
+          Every topic is tested on four things reviewers look for. Here is how theirs scored.
         </p>
 
         {valid && (

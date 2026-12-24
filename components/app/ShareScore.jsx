@@ -50,9 +50,9 @@ export default function ShareScore({ output, signedIn }) {
     <div className="rounded-2xl border border-line bg-white p-6">
       <h3 className="font-bold">Share my score</h3>
       <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-        Send your scores to a classmate or your study group. Only the scores are shared, never your topic.
+        Send your scores to a colleague or your research team. Only the scores are shared, never your topic.
         {referral?.code &&
-          ` When a friend signs up through your link and uses a planning tool, you get one extra free proposal preview (up to ${referral.per_month} a month, while this month's places last).`}
+          ` When someone signs up through your link and uses a planning tool, you get one extra free proposal preview (up to ${referral.per_month} a month, while this month's places last).`}
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <a

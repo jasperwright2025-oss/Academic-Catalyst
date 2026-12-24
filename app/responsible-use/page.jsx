@@ -6,16 +6,16 @@ import { SITE, whatsappHref } from "@/lib/site/content";
 export const metadata = {
   title: "Using Academic Catalyst responsibly",
   description:
-    "What Academic Catalyst does, what you must still do yourself, and how students, supervisors, trainers and consultants can use it within academic integrity rules.",
+    "What Academic Catalyst does, what you must still do yourself, and how researchers, trainers, supervisors, consultants and students can use it within academic integrity rules.",
   alternates: { canonical: "/responsible-use" },
   openGraph: { title: "Using Academic Catalyst responsibly", url: `${SITE.url}/responsible-use` },
 };
 
 const WE_DO = [
-  "Test your topic, sharpen your objectives, find real published studies and plan your methods, with the reasons shown.",
+  "Test topics, sharpen objectives, find real published studies and plan methods, with the reasons shown.",
   "Calculate sample sizes in code, with the working shown, so you can explain every number.",
   "Build references from database records and flag anything we could not confirm.",
-  "Read a draft, your own or one you are supervising, and say, as a demanding supervisor would, what is weak and what to fix first.",
+  "Read a draft, one you are reviewing or your own, and say, as a demanding supervisor would, what is weak and what to fix first.",
   "Turn your own planning into a structured proposal or dissertation draft, with clear notes on where your own input must go.",
 ];
 
@@ -76,13 +76,13 @@ export default function ResponsibleUsePage() {
         </section>
 
         <section className="mt-14">
-          <h2 className="font-serif text-3xl font-medium">What you must still do and own</h2>
-          <List items={YOU_DO} />
+          <h2 className="font-serif text-3xl font-medium">If you train, supervise or consult</h2>
+          <List items={PRACTITIONERS} />
         </section>
 
         <section className="mt-14">
-          <h2 className="font-serif text-3xl font-medium">If you supervise, teach or consult</h2>
-          <List items={PRACTITIONERS} />
+          <h2 className="font-serif text-3xl font-medium">What every author must still do and own</h2>
+          <List items={YOU_DO} />
         </section>
 
         <section className="mt-14">

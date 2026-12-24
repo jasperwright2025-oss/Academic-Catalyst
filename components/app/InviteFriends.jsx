@@ -38,9 +38,9 @@ export default function InviteFriends() {
 
   return (
     <section aria-labelledby="invite" className="mt-6 rounded-2xl border border-line bg-white p-6">
-      <h2 id="invite" className="text-[17px] font-bold">Invite a classmate</h2>
+      <h2 id="invite" className="text-[17px] font-bold">Invite a colleague</h2>
       <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-soft">
-        When a friend signs up through your link and uses a planning tool, you get one extra free proposal preview (up to{" "}
+        When someone signs up through your link and uses a planning tool, you get one extra free proposal preview (up to{" "}
         {referral.per_month} a month, while this month&apos;s places last).
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">

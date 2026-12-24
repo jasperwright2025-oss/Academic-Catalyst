@@ -55,7 +55,7 @@ const ACTIONS = [
   {
     value: "improve_draft",
     label: "Review or complete my draft",
-    description: "Upload a proposal you have started, or one you are supervising with the author's permission. Get a detailed supervisor-style review, or have the missing sections of your own draft written around your text.",
+    description: "Upload a proposal you are supervising, with the author's permission, or one you have started. Get a detailed supervisor-style review, or have the missing sections of your own draft written around your text.",
     paywall: "tier_1",
   },
   {
@@ -1950,7 +1950,7 @@ export default function DashboardPage() {
               {action === "improve_draft" && (
                 <div role="radiogroup" aria-label="What should we do with your draft?" className="grid gap-3 sm:grid-cols-2">
                   {[
-                    ["review", "Review my draft", "A supervisor-style report: verdict, scorecard, section-by-section feedback, reference check, literature to add and a prioritised action plan. The proposal is not rewritten. Suits your own draft or one you are supervising."],
+                    ["review", "Review my draft", "A supervisor-style report: verdict, scorecard, section-by-section feedback, reference check, literature to add and a prioritised action plan. The proposal is not rewritten. Suits a draft you are supervising or your own."],
                     ["complete", "Complete my draft", "Your own text is kept. Missing and thin sections are written to match it, and every new section is clearly marked so you can check and adapt it."],
                   ].map(([value, title, text]) => (
                     <button

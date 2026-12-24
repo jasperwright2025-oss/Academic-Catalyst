@@ -5,7 +5,7 @@ import { sendSupportRequest, isUnauthorized } from "@/lib/api/client";
 
 const QUESTIONS = [
   ["useful", "How useful was your proposal? (1 = not at all, 5 = very)"],
-  ["recommend", "How likely are you to recommend Academic Catalyst to a classmate? (1 to 5)"],
+  ["recommend", "How likely are you to recommend Academic Catalyst to a colleague? (1 to 5)"],
 ];
 
 export default function FeedbackForm() {
@@ -42,7 +42,7 @@ export default function FeedbackForm() {
     return (
       <div className="rounded-2xl border border-line bg-white p-6">
         <p className="font-semibold">Thank you. Your feedback has reached us.</p>
-        <p className="mt-2 text-ink-soft">If you found Academic Catalyst useful, please share it with a classmate.</p>
+        <p className="mt-2 text-ink-soft">If you found Academic Catalyst useful, please share it with a colleague.</p>
       </div>
     );
   }
