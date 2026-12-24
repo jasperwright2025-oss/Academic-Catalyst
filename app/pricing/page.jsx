@@ -42,7 +42,7 @@ export default async function PricingPage() {
         <p className="text-[13px] font-semibold uppercase tracking-wider text-brand">Pricing</p>
         <h1 className="mt-3 max-w-3xl font-serif text-5xl font-medium tracking-tight">Start free. Pay when you need the full document.</h1>
         <PlanGrid />
-        <p className="mt-5 text-sm text-muted">Monthly plans cover every academic level. {SITE.payment}</p>
+        <p className="mt-5 text-sm text-muted">Monthly plans cover every academic level. {SITE.payment} Outside Uganda? <a href="/pay-with-usdt" className="font-semibold text-brand hover:underline">How to pay with USDT</a>.</p>
         <LevelPriceTable placesLeft={left} />
 
         <section className="mt-20 max-w-3xl">

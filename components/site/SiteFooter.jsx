@@ -37,6 +37,7 @@ export default function SiteFooter() {
             ["Privacy Policy", "/privacy"],
             ["Terms of Service", "/terms"],
             ["Refund policy", "/terms#refunds"],
+            ["How to pay with USDT", "/pay-with-usdt"],
             [`Contact: ${LEGAL.contactEmail}`, `mailto:${LEGAL.contactEmail}`],
             ["WhatsApp: +256 784 335 273", whatsappHref()],
           ]}

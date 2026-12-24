@@ -341,7 +341,10 @@ function UsdtPaymentPanel({ order, onPaid, onBack, onClose, onUnauthorized }) {
           Send exactly {order.amount} USDT on the TRON (TRC20) network. Your payment is recognised by this exact
           amount. Any other network (such as BEP20 or ERC20) or a different amount will not be recognised, and money
           sent that way cannot be recovered. If you pay from an exchange, add its withdrawal fee on top so that
-          exactly {order.amount} USDT arrives.
+          exactly {order.amount} USDT arrives.{" "}
+          <a href="/pay-with-usdt" target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+            New to USDT? Step-by-step guide
+          </a>
         </p>
 
         <div aria-live="polite" className="mt-4">

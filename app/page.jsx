@@ -237,7 +237,7 @@ export default function HomePage() {
           <p className="text-[13px] font-semibold uppercase tracking-wider text-brand">Pricing</p>
           <h2 className="mt-3 max-w-3xl font-serif text-4xl font-medium tracking-tight sm:text-[44px]">Start free. Pay when you need the full document.</h2>
           <PlanGrid />
-          <p className="mt-5 text-sm text-muted">{SINGLE_PRICES} {SITE.payment}</p>
+          <p className="mt-5 text-sm text-muted">{SINGLE_PRICES} {SITE.payment} Outside Uganda? <a href="/pay-with-usdt" className="font-semibold text-brand hover:underline">How to pay with USDT</a>.</p>
         </section>
 
         {/* Closing call to action */}
