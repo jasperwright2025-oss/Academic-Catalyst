@@ -243,7 +243,7 @@ function ToolPage() {
               {slug === "topic-validator" ? "Setting and access" : "Anything else"} <span className="font-normal text-muted">(optional)</span>
             </label>
             <textarea id="notes" rows={3} maxLength={2000} value={form.notes} onChange={set("notes")} disabled={running} className={field}
-              placeholder={slug === "topic-validator" ? "Where you plan to collect data, who you can reach, and any limits on time or money." : "Anything your supervisor has asked for, or points you want the objectives to cover."} />
+              placeholder={slug === "topic-validator" ? "Where you plan to collect data, who you can reach, and any limits on time or money." : "Anything your supervisor, client or funder has asked for, or points you want the objectives to cover."} />
           </div>
 
           <div aria-live="polite">

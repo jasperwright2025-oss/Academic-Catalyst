@@ -15,6 +15,7 @@ const EXAMPLES = [
   "Compare purposive and snowball sampling for a qualitative study of health workers",
   "What does recent evidence say about school feeding and attendance in East Africa?",
   "Give me critical feedback on my attached chapter, as my supervisor would",
+  "I supervise this student. What should I raise about the attached proposal?",
 ];
 const FEEDBACK_PROMPT = "Give me honest, critical feedback on my attached document, as a demanding supervisor would. What should I fix first?";
 // The server reads at most this many characters of a question (app/api/ask/route.js).
@@ -347,7 +348,7 @@ function Workspace() {
                 ))}
               </div>
               <p className="mt-4 text-sm text-muted">
-                You can attach Word, PDF or Excel files and ask about them. Your documents stay private to your account and are sent to our AI provider only to answer your questions.
+                You can attach Word, PDF or Excel files and ask about them. Your documents stay private to your account and are sent to our AI provider only to answer your questions. If someone else wrote the work, get their permission first.
               </p>
             </div>
           ) : (

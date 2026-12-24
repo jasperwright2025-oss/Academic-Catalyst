@@ -11,9 +11,9 @@ export default function PrivacyPage() {
     <LegalLayout title="Privacy Policy">
       <LegalSection title="1. Who we are">
         <p>
-          {LEGAL.productName} was built by research practitioners, for practitioners. It helps researchers who are
-          planning feasibility or pilot studies, testing research instruments, preparing postgraduate teaching and
-          marking schemes, or carrying out viability studies as consultants. This policy explains what personal data we
+          {LEGAL.productName} was built by research practitioners, for practitioners. It helps students preparing
+          their own research, and researchers, supervisors, trainers and consultants who are planning feasibility or pilot studies, testing research instruments, preparing postgraduate teaching and
+          marking schemes, reviewing drafts, or carrying out viability studies. This policy explains what personal data we
           collect when you use the service, why we collect it, who we share it with, and the choices you have.
         </p>
         <p>

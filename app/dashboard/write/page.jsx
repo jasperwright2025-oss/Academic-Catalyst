@@ -55,7 +55,7 @@ const ACTIONS = [
   {
     value: "improve_draft",
     label: "Review or complete my draft",
-    description: "Upload the proposal you have started. Get a detailed supervisor-style review, or have the missing sections written around your own text.",
+    description: "Upload a proposal you have started, or one you are supervising with the author's permission. Get a detailed supervisor-style review, or have the missing sections of your own draft written around your text.",
     paywall: "tier_1",
   },
   {
@@ -101,9 +101,9 @@ function singleOffer(kind, level) {
 }
 
 const MONTHLY_PLANS = [
-  { key: "proposal_architect", name: "Proposal Architect", price: 70, blurb: "5 proposals every month, at any level." },
-  { key: "data_suite", name: "Data Suite", price: 110, blurb: "5 proposals at any level, plus Practice Data Packs." },
-  { key: "consultant_enterprise", name: "Consultant Enterprise", price: 400, blurb: "Unlimited proposals, 3 dissertation drafts and practice data, at any level." },
+  { key: "proposal_architect", name: "Proposal Architect", price: 70, blurb: "5 proposals or draft reviews every month, at any level." },
+  { key: "data_suite", name: "Data Suite", price: 110, blurb: "5 proposals or draft reviews at any level, plus Practice Data Packs." },
+  { key: "consultant_enterprise", name: "Consultant Enterprise", price: 400, blurb: "Unlimited proposals and draft reviews, 3 dissertation drafts a month and practice data, at any level." },
 ];
 
 // Whether the user can get a document of this kind and level without paying again.
@@ -1367,6 +1367,8 @@ export default function DashboardPage() {
   // Generator form
   const [action, setAction] = useState("generate_proposal");
   const [draftMode, setDraftMode] = useState("review"); // "review" | "complete", for the "My draft" card
+  // Draft reviews and completions: the user confirms the work is theirs or that its author agreed.
+  const [hasPermission, setHasPermission] = useState(false);
   const [level, setLevel] = useState(DEFAULT_LEVEL);
   const [topic, setTopic] = useState("");
   const [institution, setInstitution] = useState("");
@@ -1575,6 +1577,10 @@ export default function DashboardPage() {
       setGenError(action === "improve_draft" ? "Please upload or paste your draft proposal." : "Please paste your approved research proposal.");
       return;
     }
+    if (action === "improve_draft" && !hasPermission) {
+      setGenError("Please tick the box to confirm that this is your own work, or that its author agreed to you uploading it.");
+      return;
+    }
     if (action === "compile_dissertation" && !uploadedFieldData.trim()) {
       setGenError("Please paste your field notes and data sets.");
       return;
@@ -1610,6 +1616,7 @@ export default function DashboardPage() {
       payload.why_now = whyNow.trim();
     }
     if (action !== "generate_proposal") payload.uploaded_proposal = uploadedProposal;
+    if (action === "improve_draft") payload.upload_permission = hasPermission;
     if (action === "compile_dissertation") {
       payload.uploaded_field_data = uploadedFieldData;
       if (uploadedTranscripts.trim()) payload.uploaded_transcripts = uploadedTranscripts;
@@ -1927,7 +1934,7 @@ export default function DashboardPage() {
                   <label htmlFor="uploaded_proposal" className="block text-sm font-medium text-slate-700">
                     {action === "improve_draft" ? "Your draft proposal" : "Approved research proposal"} <span className="text-red-600">*</span>
                   </label>
-                  <FileUpload value={uploadedProposal} onChange={setUploadedProposal} disabled={generating} label={action === "improve_draft" ? "Upload your draft" : "Upload your proposal"} />
+                  <FileUpload value={uploadedProposal} onChange={(v) => { setUploadedProposal(v); setHasPermission(false); }} disabled={generating} label={action === "improve_draft" ? "Upload your draft" : "Upload your proposal"} />
                   <textarea
                     id="uploaded_proposal"
                     rows={6}
@@ -1943,7 +1950,7 @@ export default function DashboardPage() {
               {action === "improve_draft" && (
                 <div role="radiogroup" aria-label="What should we do with your draft?" className="grid gap-3 sm:grid-cols-2">
                   {[
-                    ["review", "Review my draft", "A supervisor-style report: verdict, scorecard, section-by-section feedback, reference check, literature to add and a prioritised action plan. Your proposal is not rewritten."],
+                    ["review", "Review my draft", "A supervisor-style report: verdict, scorecard, section-by-section feedback, reference check, literature to add and a prioritised action plan. The proposal is not rewritten. Suits your own draft or one you are supervising."],
                     ["complete", "Complete my draft", "Your own text is kept. Missing and thin sections are written to match it, and every new section is clearly marked so you can check and adapt it."],
                   ].map(([value, title, text]) => (
                     <button
@@ -1962,6 +1969,18 @@ export default function DashboardPage() {
                     </button>
                   ))}
                   <p className="text-xs text-slate-500 sm:col-span-2">Uses one proposal credit at your level. Works best with a Word or PDF draft of at least two pages.</p>
+                  <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3 text-sm text-slate-700 sm:col-span-2">
+                    <input
+                      type="checkbox"
+                      checked={hasPermission}
+                      onChange={(e) => setHasPermission(e.target.checked)}
+                      disabled={generating}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
+                    />
+                    <span>
+                      This is my own work, or I have the author&apos;s permission to upload it and have told them it will be processed by an AI service.
+                    </span>
+                  </label>
                 </div>
               )}
 

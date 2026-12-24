@@ -6,7 +6,7 @@ import { SITE, whatsappHref } from "@/lib/site/content";
 export const metadata = {
   title: "Using Academic Catalyst responsibly",
   description:
-    "What Academic Catalyst does, what you must still do yourself, and how to use it within your institution's academic integrity rules.",
+    "What Academic Catalyst does, what you must still do yourself, and how students, supervisors, trainers and consultants can use it within academic integrity rules.",
   alternates: { canonical: "/responsible-use" },
   openGraph: { title: "Using Academic Catalyst responsibly", url: `${SITE.url}/responsible-use` },
 };
@@ -15,7 +15,7 @@ const WE_DO = [
   "Test your topic, sharpen your objectives, find real published studies and plan your methods, with the reasons shown.",
   "Calculate sample sizes in code, with the working shown, so you can explain every number.",
   "Build references from database records and flag anything we could not confirm.",
-  "Read work you have written and tell you, as a demanding supervisor would, what is weak and what to fix first.",
+  "Read a draft, your own or one you are supervising, and say, as a demanding supervisor would, what is weak and what to fix first.",
   "Turn your own planning into a structured proposal or dissertation draft, with clear notes on where your own input must go.",
 ];
 
@@ -26,6 +26,14 @@ const YOU_DO = [
   "Collect your own data. Practice data is for rehearsing analysis only and must never be submitted or presented as real.",
   "Follow your institution's rules on AI tools, and tell your supervisor how you used them where those rules ask you to.",
   "Sign your declaration of originality only when the work is complete and genuinely your own. We never write it for you.",
+];
+
+const PRACTITIONERS = [
+  "Get permission from the author, the person who wrote the work, before you upload it. Tell them it will be processed by an AI service, and remove names and personal details that are not needed.",
+  "Use a review to prepare your own feedback. The judgement, and any mark, must be yours.",
+  "Label worked examples and practice data clearly when you teach with them, so that no one takes them for real findings.",
+  "Tell clients and funders how the draft was prepared where their rules or your contract ask for it, and check every source and figure before you deliver.",
+  "Do not write a student's assessed work for them. Use the tools to guide the student, not to replace them.",
 ];
 
 const QUESTIONS = [
@@ -73,6 +81,11 @@ export default function ResponsibleUsePage() {
         </section>
 
         <section className="mt-14">
+          <h2 className="font-serif text-3xl font-medium">If you supervise, teach or consult</h2>
+          <List items={PRACTITIONERS} />
+        </section>
+
+        <section className="mt-14">
           <h2 className="font-serif text-3xl font-medium">Questions</h2>
           <div className="mt-6 divide-y divide-line border-y border-line">
             {QUESTIONS.map(([q, a]) => (
@@ -88,8 +101,8 @@ export default function ResponsibleUsePage() {
         </section>
 
         <p className="mt-12 text-sm text-muted">
-          Supervisors and lecturers: if you would like to see how students use the tools, message us on{" "}
-          <a href={whatsappHref("Hello Academic Catalyst, I am a supervisor and would like to see how students use the tools.")} className="font-semibold text-brand">WhatsApp</a>. The full rules are in
+          Supervisors, lecturers and trainers: if you would like to see how the tools work before you use or recommend them, message us on{" "}
+          <a href={whatsappHref("Hello Academic Catalyst, I supervise or train researchers and would like to see how the tools work.")} className="font-semibold text-brand">WhatsApp</a>. The full rules are in
           our <Link href="/terms" className="font-semibold text-brand">Terms of Service</Link>.
         </p>
       </main>

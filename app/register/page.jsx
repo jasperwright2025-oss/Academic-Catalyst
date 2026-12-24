@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { register, login } from "@/lib/api/client";
 import { PENDING_COVER_KEY } from "@/components/CoverDetailsPanel";
 import { LEGAL } from "@/lib/legal";
+import { AUDIENCE_LINE } from "@/lib/site/content";
 import TurnstileWidget, { TURNSTILE_ENABLED } from "@/components/TurnstileWidget";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -165,7 +166,7 @@ export default function RegisterPage() {
         </Link>
         <h1 className="font-serif text-3xl font-medium text-ink">Create your account</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Start building your research proposals with Academic Catalyst.
+          Plan, write and review research. {AUDIENCE_LINE}
         </p>
         {inviteCode && (
           <p className="mt-4 rounded-lg border border-[#F2A93B] bg-[#FFF6E8] px-3 py-2 text-sm text-ink">

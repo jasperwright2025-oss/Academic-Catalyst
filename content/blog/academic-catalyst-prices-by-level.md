@@ -70,15 +70,15 @@ We have put selected pages from a sample document at each level online, so you c
 - [Master's sample](https://academic-catalyst.app/samples/masters)
 - [PhD sample](https://academic-catalyst.app/samples/phd)
 
-## Monthly plans for consultants and supervisors
+## Monthly plans for supervisors, trainers and consultants
 
-If you prepare several documents a month, a plan works out cheaper. Plans cover every level:
+A student working on one study usually needs only single purchases. If you prepare or review several documents a month, a plan works out cheaper. Plans cover every level:
 
 | Plan | Price a month | What it includes |
 | --- | --- | --- |
-| Proposal Architect | $70 | 5 proposals |
-| Data Suite | $110 | 5 proposals plus Practice Data Packs |
-| Consultant Enterprise | $400 | Unlimited proposals, 3 dissertation drafts and practice data |
+| Proposal Architect | $70 | 5 proposals or draft reviews |
+| Data Suite | $110 | 5 proposals or draft reviews, plus Practice Data Packs |
+| Consultant Enterprise | $400 | Unlimited proposals and draft reviews, 3 dissertation drafts a month and practice data |
 
 ## How to pay
 

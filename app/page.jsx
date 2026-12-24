@@ -4,7 +4,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import JourneyTabs from "@/components/site/JourneyTabs";
 import PlanGrid from "@/components/site/PlanGrid";
 import VideoEmbed from "@/components/site/VideoEmbed";
-import { SITE, SERVICES, JOURNEY, SINGLE_PRICES, SOCIAL, YOUTUBE_SHORTS, serviceHref } from "@/lib/site/content";
+import { SITE, AUDIENCE_LINE, AUDIENCES, PLAN_GUIDE, SERVICES, JOURNEY, SINGLE_PRICES, SOCIAL, YOUTUBE_SHORTS, serviceHref } from "@/lib/site/content";
 
 const EXAMPLE_SCORES = [
   ["Clarity", 4],
@@ -33,13 +33,14 @@ export default function HomePage() {
           <div className="min-w-0 flex-[1_1_520px]">
             <p className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wider text-brand">
               <span className="inline-block h-2 w-2 rounded-full bg-amber" aria-hidden="true" />
-              Research support for postgraduates and professionals
+              Built by research practitioners, for practitioners
             </p>
             <h1 className="mt-5 font-serif text-5xl font-medium leading-[1.04] tracking-tight sm:text-6xl">{SITE.tagline}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-[19px]">
               Test your topic, sharpen your objectives, map the literature and plan your methods. Then turn the whole project
               into a formatted proposal, with every reference checked against live sources.
             </p>
+            <p className="mt-4 max-w-xl font-semibold text-ink">{AUDIENCE_LINE}</p>
             <div className="mt-9 flex flex-wrap gap-3.5">
               <Link href="/register" className="rounded-full bg-brand px-6 py-4 text-base font-semibold text-white transition hover:bg-brand-dark">
                 Check a topic free
@@ -51,7 +52,7 @@ export default function HomePage() {
             <p className="mt-4 text-sm text-muted">Free account. Free topic and objective checks every month, and a free proposal preview.</p>
             <Link href="/tools/research-assistant" className="mt-5 inline-flex items-center gap-2 rounded-full bg-sand px-4 py-2 text-sm font-semibold text-[#7A4A0C] hover:bg-[#FBE7C6]">
               <span className="rounded-full bg-amber px-2 py-0.5 text-xs text-ink">New</span>
-              Get critical feedback on a chapter you have already written →
+              Get critical feedback on a chapter you wrote or are supervising →
             </Link>
           </div>
 
@@ -80,6 +81,21 @@ export default function HomePage() {
                 study to one market.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Who it is for */}
+        <section id="who" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-20">
+          <p className="text-[13px] font-semibold uppercase tracking-wider text-brand">Who it is for</p>
+          <h2 className="mt-3 max-w-3xl font-serif text-4xl font-medium tracking-tight sm:text-[44px]">For everyone who does, teaches or supervises research</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {AUDIENCES.map((a) => (
+              <div key={a.name} className="flex flex-col gap-3 rounded-[18px] border border-line bg-white p-6">
+                <h3 className="font-serif text-2xl font-medium leading-tight">{a.name}</h3>
+                <p className="text-[15px] leading-relaxed text-ink-soft">{a.body}</p>
+                <Link href={a.link[1]} className="mt-auto text-sm font-semibold text-brand hover:text-brand-dark">{a.link[0]} →</Link>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -126,8 +142,8 @@ export default function HomePage() {
               <p className="text-[13px] font-semibold uppercase tracking-wider text-brand">New · Research Assistant</p>
               <h2 className="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-[44px]">Ask anything. Get the feedback a supervisor would give.</h2>
               <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft">
-                Not every question fits a form. Type yours in plain words, or attach a chapter, proposal or report you have finished and ask
-                what is weak. You get an honest read, with every point tied to your own document.
+                Not every question fits a form. Type yours in plain words, or attach a chapter, proposal or report, your own or one you are
+                supervising, and ask what is weak. You get an honest read, with every point tied to the document.
               </p>
               <ul className="mt-7 space-y-3.5 text-[15px] leading-relaxed">
                 {[
@@ -236,6 +252,7 @@ export default function HomePage() {
         <section id="pricing" className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
           <p className="text-[13px] font-semibold uppercase tracking-wider text-brand">Pricing</p>
           <h2 className="mt-3 max-w-3xl font-serif text-4xl font-medium tracking-tight sm:text-[44px]">Start free. Pay when you need the full document.</h2>
+          <p className="mt-4 max-w-3xl text-[17px] leading-relaxed text-ink-soft">{PLAN_GUIDE}</p>
           <PlanGrid />
           <p className="mt-5 text-sm text-muted">{SINGLE_PRICES} {SITE.payment} Outside Uganda? <a href="/pay-with-usdt" className="font-semibold text-brand hover:underline">How to pay with USDT</a>.</p>
         </section>

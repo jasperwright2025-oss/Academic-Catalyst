@@ -19,15 +19,16 @@ export default function TermsPage() {
 
       <LegalSection title="2. Built by practitioners, for practitioners">
         <p>
-          {LEGAL.productName} was built by research practitioners for practitioners. It is meant for professionals who
-          need a strong starting point and clear thinking, including:
+          {LEGAL.productName} was built by research practitioners for practitioners. It is meant for anyone
+          who does, teaches or supervises research and needs a strong starting point and clear thinking, including:
         </p>
         <LegalList
           items={[
             "researchers planning feasibility or pilot studies;",
             "researchers testing questionnaires, interview guides and other instruments before field work;",
-            "postgraduate trainers, lecturers and supervisors preparing marking schemes and gaining clarity on a topic before they work with students; and",
-            "consultants carrying out viability and feasibility studies for clients.",
+            "postgraduate trainers, lecturers and supervisors preparing marking schemes and gaining clarity on a topic before they work with students, or reviewing students' drafts;",
+            "consultants carrying out viability and feasibility studies for clients; and",
+            "students planning and preparing their own research under their institution's rules.",
           ]}
         />
       </LegalSection>
@@ -64,6 +65,7 @@ export default function TermsPage() {
             "follow the academic integrity and research ethics rules of your institution, funder and professional body, and not present the service's output as your own work where those rules do not allow it;",
             "never present simulated data as real field data, and never use the service to invent or falsify research findings;",
             "have the right and, where needed, the participants' consent and ethics approval to submit any data, transcripts or notes, and anonymise personal details before you submit them;",
+            "get the author's permission before you upload work written by someone else, such as a student's draft, tell them it will be processed by an artificial intelligence service, and remove names and personal details that are not needed;",
             "not use the service for anything unlawful, harmful, harassing or misleading;",
             "not share your account, resell the service, copy it, scrape it, or try to break or bypass its security or limits; and",
             "not misuse the free preview, for example by opening several accounts to get more previews.",

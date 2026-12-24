@@ -13,6 +13,7 @@ export default function PlanGrid() {
             {p.price}
             {p.per && <span className="ml-1 font-sans text-[15px] font-medium opacity-75">{p.per}</span>}
           </span>
+          <span className="text-sm font-semibold leading-snug">{p.who}</span>
           <span className="text-sm leading-relaxed opacity-85">{p.what}</span>
         </div>
       ))}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { TOOLS, FULL_SERVICES, SOCIAL, serviceHref, whatsappHref } from "@/lib/site/content";
+import { AUDIENCE_LINE, TOOLS, FULL_SERVICES, SOCIAL, serviceHref, whatsappHref } from "@/lib/site/content";
 import WhatsAppButton from "./WhatsAppButton";
 import { LEGAL } from "@/lib/legal";
 
@@ -14,7 +14,7 @@ export default function SiteFooter() {
             <Logo />
             <span className="font-serif text-xl font-semibold">Academic Catalyst</span>
           </Link>
-          <p className="mt-3 text-sm leading-relaxed text-muted">Research support for postgraduates and professionals.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">Built by research practitioners, for practitioners. {AUDIENCE_LINE}</p>
           <p className="mt-6 text-[13px] font-semibold uppercase tracking-wider text-ink">Follow us</p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {SOCIAL.map((s) => (

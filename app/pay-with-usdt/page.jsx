@@ -14,7 +14,7 @@ export const metadata = {
 const STEPS = [
   [
     "Open an account on an exchange that offers P2P trading in your country",
-    "Binance is the one most students use; it is free to join. Sign up with your email, then complete its identity check with your national ID or passport. The check usually takes minutes, sometimes a day. P2P options differ from country to country, so confirm that you can buy with your local currency before you start.",
+    "Binance is one widely used option, and it is free to join. Sign up with your email, then complete its identity check with your national ID or passport. The check usually takes minutes, sometimes a day. P2P options differ from country to country, so confirm that you can buy with your local currency before you start.",
   ],
   [
     "Buy USDT on P2P with your mobile money or bank",
