@@ -8,7 +8,7 @@ export default function FeedbackPage() {
       <h1 className="font-serif text-4xl font-medium tracking-tight">Give feedback</h1>
       <p className="mt-3 leading-relaxed text-ink-soft">
         Two minutes of honest feedback helps us improve Academic Catalyst for everyone who uses it. Tell us what worked,
-        what did not, and whether you would recommend it to a colleague or classmate.
+        what did not, and whether you would recommend it to a colleague.
       </p>
       <div className="mt-8">
         <FeedbackForm />

@@ -6,7 +6,7 @@ import { getAllPosts, formatDate } from "@/lib/blog/posts";
 export const metadata = {
   title: "Blog: practical guides to research proposals",
   description:
-    "Plain, practical guides for students, supervisors and research trainers: choosing and testing a topic, writing objectives, building a literature review and choosing a methodology.",
+    "Plain, practical guides for researchers, trainers, supervisors and students: choosing and testing a topic, writing objectives, building a literature review and choosing a methodology.",
   alternates: { canonical: "/blog" },
 };
 
@@ -19,7 +19,7 @@ export default function BlogIndex() {
         <p className="text-[13px] font-semibold uppercase tracking-wider text-brand">Blog</p>
         <h1 className="mt-3 font-serif text-5xl font-medium leading-[1.06] tracking-tight">Practical guides to research proposals</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
-          One stage at a time: testing a topic, writing objectives, mapping the literature and planning your methods. Each guide comes with a free tool you can use on your own topic, or with the students and teams you guide.
+          One stage at a time: testing a topic, writing objectives, mapping the literature and planning your methods. Each guide comes with a free tool you can use with the teams and researchers you guide, or on your own topic.
         </p>
 
         {posts.length === 0 ? (

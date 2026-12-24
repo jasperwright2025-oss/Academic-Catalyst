@@ -80,7 +80,7 @@ export default function RefineBar({ slug, run, usage, onRefined }) {
         </div>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row">
           <textarea id="refine" rows={2} maxLength={600} value={text} onChange={(e) => setText(e.target.value)} disabled={busy} className={field}
-            placeholder="For example: my supervisor wants the study limited to secondary schools in Mbale" />
+            placeholder="For example: the client wants the study limited to secondary schools in Mbale" />
           <button type="submit" disabled={busy} className="shrink-0 rounded-full bg-brand px-6 py-3 text-base font-semibold text-white transition hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70 sm:self-end">
             {busy ? `Revising... ${seconds}s` : "Revise"}
           </button>

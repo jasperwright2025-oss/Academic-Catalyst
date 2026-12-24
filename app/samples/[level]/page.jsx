@@ -43,7 +43,7 @@ export default async function SamplePage({ params }) {
         </p>
 
         <aside className="mt-8 rounded-[18px] border border-amber bg-[#FFF8EC] p-5 text-sm leading-relaxed text-ink-soft">
-          <strong className="text-ink">This is a sample.</strong> The topic and student are invented, and any data shown is
+          <strong className="text-ink">This is a sample.</strong> The topic and author are invented, and any data shown is
           illustrative. We show selected pages so you can judge the structure and depth for your level. Every document
           Academic Catalyst prepares is a draft for you to complete: you check each source, add what only you
           can add, rewrite in your own words and follow your institution&apos;s rules on AI assistance.

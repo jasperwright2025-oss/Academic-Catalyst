@@ -37,7 +37,7 @@ export default function HomePage() {
             </p>
             <h1 className="mt-5 font-serif text-5xl font-medium leading-[1.04] tracking-tight sm:text-6xl">{SITE.tagline}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-[19px]">
-              Test your topic, sharpen your objectives, map the literature and plan your methods. Then turn the whole project
+              Test topics, sharpen objectives, map the literature, plan methods and review drafts. Then turn a planned study
               into a formatted proposal, with every reference checked against live sources.
             </p>
             <p className="mt-4 max-w-xl font-semibold text-ink">{AUDIENCE_LINE}</p>
@@ -52,7 +52,7 @@ export default function HomePage() {
             <p className="mt-4 text-sm text-muted">Free account. Free topic and objective checks every month, and a free proposal preview.</p>
             <Link href="/tools/research-assistant" className="mt-5 inline-flex items-center gap-2 rounded-full bg-sand px-4 py-2 text-sm font-semibold text-[#7A4A0C] hover:bg-[#FBE7C6]">
               <span className="rounded-full bg-amber px-2 py-0.5 text-xs text-ink">New</span>
-              Get critical feedback on a chapter you wrote or are supervising →
+              Get critical feedback on a draft you are reviewing or writing →
             </Link>
           </div>
 
@@ -142,8 +142,8 @@ export default function HomePage() {
               <p className="text-[13px] font-semibold uppercase tracking-wider text-brand">New · Research Assistant</p>
               <h2 className="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-[44px]">Ask anything. Get the feedback a supervisor would give.</h2>
               <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft">
-                Not every question fits a form. Type yours in plain words, or attach a chapter, proposal or report, your own or one you are
-                supervising, and ask what is weak. You get an honest read, with every point tied to the document.
+                Not every question fits a form. Type yours in plain words, or attach a proposal, report or chapter, one you are reviewing or your
+                own, and ask what is weak. You get an honest read, with every point tied to the document.
               </p>
               <ul className="mt-7 space-y-3.5 text-[15px] leading-relaxed">
                 {[
@@ -170,20 +170,20 @@ export default function HomePage() {
             </div>
 
             <div className="min-w-0 flex-[1_1_400px] rounded-[20px] border border-line bg-white p-6 shadow-[0_24px_48px_-32px_rgba(16,32,58,0.35)]">
-              <p className="text-[13px] font-semibold uppercase tracking-wider text-muted">Feedback on a chapter · Example</p>
+              <p className="text-[13px] font-semibold uppercase tracking-wider text-muted">Review of a proposal · Example</p>
               <div className="mt-4 ml-auto max-w-[85%] rounded-2xl bg-ink px-4 py-3 text-sm text-white">
-                Here is my Chapter 1 [Chapter1.docx]. Be honest: what would my supervisor criticise?
+                I am reviewing this proposal, with the author&apos;s permission [Proposal.docx]. What should I raise first?
               </div>
               <div className="mt-4 rounded-2xl border border-line bg-paper p-4 text-sm leading-relaxed text-ink-soft">
                 <p className="font-semibold text-ink">Overall: a clear topic, but the problem statement does not yet show a gap.</p>
                 <p className="mt-2"><span className="font-semibold text-ink">Fix first:</span></p>
                 <ol className="mt-1 list-decimal space-y-1 pl-5">
-                  <li>Your problem statement describes the situation but never says what is unknown [D1].</li>
-                  <li>Objective 3 asks about attitudes, but your methods only count transactions [D1].</li>
+                  <li>The problem statement describes the situation but never says what is unknown [D1].</li>
+                  <li>Objective 3 asks about attitudes, but the methods only count transactions [D1].</li>
                   <li>Two figures have no source. Add one or remove them.</li>
                 </ol>
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                  <span className="rounded-full bg-sand px-2.5 py-1 font-semibold text-[#7A4A0C]">Your document</span>
+                  <span className="rounded-full bg-sand px-2.5 py-1 font-semibold text-[#7A4A0C]">Attached document</span>
                   <span className="rounded-full bg-mint px-2.5 py-1 font-semibold text-brand-dark">Checked: scholarly record</span>
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function HomePage() {
           <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-3">
             {[
               ["References you can check", "Every source is found and confirmed during writing. Anything that could not be fully confirmed is flagged for you, never hidden."],
-              ["Your institution's rules", "Length, structure and citation style follow your university's guidelines wherever they can be found."],
+              ["Your institution's rules", "Length, structure and citation style follow your institution's guidelines wherever they can be found."],
               ["Made to be yours", "A plain-language clarity note explains the reasoning and shows exactly where to add your own experience and data."],
             ].map(([title, body]) => (
               <div key={title}>

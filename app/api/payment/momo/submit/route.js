@@ -73,7 +73,7 @@ export async function POST(request) {
       );
     }
 
-    // Tell the owner at once, so a paying student is not left waiting until the next daily check.
+    // Tell the owner at once, so a paying customer is not left waiting until the next daily check.
     // Order details only: no customer name, email or phone number.
     const row = updated[0];
     const to = process.env.ALERT_EMAIL || adminEmails()[0];
@@ -83,7 +83,7 @@ export async function POST(request) {
         to,
         subject: `[Academic Catalyst] Payment waiting for approval: ${row.currency} ${row.amount} (${network})`,
         text: [
-          "A student has submitted a mobile money payment and is waiting for access.",
+          "A customer has submitted a mobile money payment and is waiting for access.",
           "",
           `Order: ${row.tx_ref}`,
           `Product: ${row.product_key}`,
