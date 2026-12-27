@@ -107,7 +107,7 @@ export async function GET() {
           expires_at: tier === "free" ? null : sub?.plan_expires_at ?? null,
         },
         credits: {
-          proposals: { remaining: proposals, unlimited: isEnterprise, by_level: summary.proposal },
+          proposals: { remaining: proposals, unlimited: false, by_level: summary.proposal },
           dissertations: { remaining: dissertations, unlimited: false, by_level: summary.dissertation },
           data_simulations: {
             remaining: simulations,
@@ -117,8 +117,8 @@ export async function GET() {
           free_previews_remaining: previewsRemaining,
         },
         can_generate: {
-          generate_proposal: isEnterprise || proposals > 0 || previewsRemaining > 0,
-          improve_draft: isEnterprise || proposals > 0,
+          generate_proposal: proposals > 0 || previewsRemaining > 0,
+          improve_draft: proposals > 0,
           simulate_data: hasDataSuite || simulations > 0,
           compile_dissertation: dissertations > 0,
         },

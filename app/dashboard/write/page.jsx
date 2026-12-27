@@ -101,9 +101,9 @@ function singleOffer(kind, level) {
 }
 
 const MONTHLY_PLANS = [
-  { key: "proposal_architect", name: "Proposal Architect", price: 70, blurb: "5 proposals or draft reviews every month, at any level." },
-  { key: "data_suite", name: "Data Suite", price: 110, blurb: "5 proposals or draft reviews at any level, plus Practice Data Packs." },
-  { key: "consultant_enterprise", name: "Consultant Enterprise", price: 400, blurb: "Unlimited proposals and draft reviews, 3 dissertation drafts a month and practice data, at any level." },
+  { key: "proposal_architect", name: "Proposal Architect", price: PRODUCTS.proposal_architect.amount, blurb: "5 proposals or draft reviews every month, at any level." },
+  { key: "data_suite", name: "Data Suite", price: PRODUCTS.data_suite.amount, blurb: "5 proposals or draft reviews at any level, plus Practice Data Packs." },
+  { key: "consultant_enterprise", name: "Consultant Enterprise", price: PRODUCTS.consultant_enterprise.amount, blurb: "20 proposals or draft reviews, 3 dissertation drafts a month and practice data, at any level." },
 ];
 
 // Whether the user can get a document of this kind and level without paying again.
@@ -121,7 +121,7 @@ function hasCreditFor(credits, kind, level) {
 
 // Monthly allotments, used only to scale the credit gauges.
 const ALLOTMENT = {
-  proposals: { proposal_architect: 5, data_suite: 5 },
+  proposals: { proposal_architect: 5, data_suite: 5, consultant_enterprise: 20 },
   dissertations: { consultant_enterprise: 3 },
 };
 
