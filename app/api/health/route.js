@@ -76,7 +76,7 @@ export async function GET() {
       const since = (ms) => new Date(now - ms).toISOString();
       const count = (table) => admin.from(table).select("id", { head: true, count: "exact" });
 
-      const [stuck, failed, aiPaused, helpWaiting, paymentsWaiting] = await Promise.all([
+      const [stuck, failed, aiPaused, helpWaiting, paymentsWaiting, held] = await Promise.all([
         count("generation_jobs").in("status", ["queued", "running"]).lt("updated_at", since(15 * 60 * 1000)),
         count("generation_jobs").eq("status", "failed").gte("updated_at", since(HOUR)),
         count("generation_jobs").eq("status", "failed").eq("error", AI_PAUSED_MESSAGE).gte("updated_at", since(HOUR)),
@@ -84,6 +84,8 @@ export async function GET() {
         count("support_requests").eq("status", "open").lt("created_at", since(24 * HOUR)),
         // Mobile money payments a student has submitted and is waiting on for over 12 hours.
         count("transactions").eq("status", "awaiting_review").lt("created_at", since(12 * HOUR)),
+        // Paid documents the pre-delivery audit would not pass: a client is waiting.
+        count("generation_jobs").eq("status", "held"),
       ]);
 
       checks.ai_writing = aiPaused.count ? "stopped: AI usage limit reached" : "ok";
@@ -92,6 +94,9 @@ export async function GET() {
       checks.help_requests_waiting_over_24h = helpWaiting.error ? "error" : helpWaiting.count ?? 0;
       checks.payments_waiting_over_12h = paymentsWaiting.error ? "error" : paymentsWaiting.count ?? 0;
 
+      checks.documents_held_by_audit = held.error ? "error" : held.count ?? 0;
+
+      if (checks.documents_held_by_audit !== 0) warnings.push("documents_held_by_audit");
       if (checks.stuck_documents > 0) warnings.push("stuck_documents");
       if (checks.failed_documents_last_hour > 2) warnings.push("failed_documents_last_hour");
       if (checks.help_requests_waiting_over_24h !== 0) warnings.push("help_requests_waiting_over_24h");
