@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * GET /api/payment/usdt/status?tx_ref=usdt-...
- * Checks the blockchain for this order's payment. When it has arrived, the credits are granted
- * and the answer is { state: "paid" }. Only the customer's own orders can be checked.
+ * Checks the blockchain for this order's payment. When it has arrived, the answer is
+ * { state: "awaiting_review" } until the owner approves it, then { state: "paid" }. Only the customer's own orders can be checked.
  */
 export async function GET(request) {
   try {

@@ -217,7 +217,7 @@ function CreditGauge({ label, remaining, max, unlimited, unlimitedLabel = "Unlim
 // Direct USDT payment: shows the address and the exact amount, then waits for the transfer
 // ---------------------------------------------------------------------------
 function UsdtPaymentPanel({ order, onPaid, onBack, onClose, onUnauthorized }) {
-  const [state, setState] = useState("waiting"); // waiting | expired | failed
+  const [state, setState] = useState("waiting"); // waiting | awaiting_review | expired | failed
   const [checking, setChecking] = useState(false);
   const [copied, setCopied] = useState("");
   const [secondsLeft, setSecondsLeft] = useState(() =>
@@ -248,6 +248,7 @@ function UsdtPaymentPanel({ order, onPaid, onBack, onClose, onUnauthorized }) {
           setState(res.state);
           return;
         }
+        if (res.state === "awaiting_review") setState("awaiting_review");
       } catch (err) {
         if (!active) return;
         if (isUnauthorized(err)) {
@@ -271,7 +272,7 @@ function UsdtPaymentPanel({ order, onPaid, onBack, onClose, onUnauthorized }) {
     try {
       const res = await getUsdtPaymentStatus(order.tx_ref);
       if (res.state === "paid") onPaid();
-      else if (res.state === "expired" || res.state === "failed") setState(res.state);
+      else if (["awaiting_review", "expired", "failed"].includes(res.state)) setState(res.state);
     } catch (err) {
       if (isUnauthorized(err)) onUnauthorized();
     } finally {
@@ -352,12 +353,21 @@ function UsdtPaymentPanel({ order, onPaid, onBack, onClose, onUnauthorized }) {
             <div className="rounded-lg bg-mint px-3 py-3 text-sm text-brand-dark">
               <p className="font-semibold">Waiting for your payment...</p>
               <p className="mt-1 text-xs">
-                This page checks automatically and unlocks your credits as soon as the transfer is confirmed, usually
-                within a few minutes. Time left for this order: {minutes}:{seconds}.
+                This page checks automatically. Once the transfer is confirmed, usually within a few minutes, a person
+                approves it and your credits appear. Time left for this order: {minutes}:{seconds}.
               </p>
             </div>
           )}
-          {state !== "waiting" && (
+          {state === "awaiting_review" && (
+            <div className="rounded-lg bg-mint px-3 py-3 text-sm text-brand-dark">
+              <p className="font-semibold">Payment received. Thank you.</p>
+              <p className="mt-1 text-xs">
+                A person now approves it, usually within a few hours. You can close this page: your credits will appear
+                in your account. Please do not pay again.
+              </p>
+            </div>
+          )}
+          {["expired", "failed"].includes(state) && (
             <p role="alert" className="rounded-lg bg-red-50 px-3 py-3 text-sm text-red-700">
               {state === "expired"
                 ? "This order has expired. If you already sent the payment, contact support and include your transaction ID. Otherwise, go back and start a new order."

@@ -108,7 +108,7 @@ export default function TermsPage() {
         <LegalList
           items={[
             "Prices are shown in US dollars. You can pay by mobile money (MTN or Airtel) in Uganda shillings at the amount shown when you place the order, in USDT on the TRON network, and by card when that option is available.",
-            "Mobile money payments are confirmed by a person after you enter your transaction ID, so credits may take some time to appear.",
+            "Mobile money and USDT payments are approved by a person, so credits may take some time to appear.",
             "For USDT, send exactly the amount and use exactly the network shown. A payment sent on another network, or for a different amount, may not be recognised and may be impossible to recover.",
             "A single purchase gives you the credit described at checkout. A monthly plan keeps its benefits active for one month from each payment, and you need to pay again to continue. Card payers may be offered automatic renewal and can cancel it at any time.",
             "One free preview is available per account. Unlocking a preview uses one proposal credit.",

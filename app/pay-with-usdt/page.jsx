@@ -30,7 +30,7 @@ const STEPS = [
   ],
   [
     "Wait on the checkout page",
-    "The checkout watches for your payment and unlocks your purchase automatically once exactly that amount arrives, normally within a few minutes. You can leave the page; the purchase appears in your dashboard when it is confirmed.",
+    "The checkout watches for your payment and confirms it once exactly that amount arrives, normally within a few minutes. A person then approves it, usually within a few hours, and your credit appears. You can leave the page; the purchase appears in your dashboard when it is confirmed.",
   ],
 ];
 

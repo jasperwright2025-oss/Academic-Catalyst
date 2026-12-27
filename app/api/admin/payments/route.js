@@ -5,6 +5,10 @@ import { isAdminUser } from "@/lib/admin";
 import { PRODUCTS } from "@/lib/payments/catalog";
 import { applyGrants } from "@/lib/payments/grants";
 import { MOMO_PROVIDER_LIST, isMomoRef, momoCreatedMs } from "@/lib/payments/momo";
+import { USDT_PROVIDER, fulfilUsdtOrder, orderCreatedMs } from "@/lib/payments/usdt";
+
+const REVIEWED_PROVIDERS = [...MOMO_PROVIDER_LIST, USDT_PROVIDER];
+const NETWORKS = { "momo-mtn": "MTN", "momo-airtel": "Airtel", [USDT_PROVIDER]: "USDT" };
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,16 +29,25 @@ async function requireAdmin() {
   return { user };
 }
 
-// GET /api/admin/payments  ->  mobile money payments waiting for approval
+// Looks on the blockchain for payments of open USDT orders, in case the client closed the page after paying.
+async function findUsdtPayments(admin) {
+  const { data } = await admin.from("transactions").select("tx_ref, user_id").eq("provider", USDT_PROVIDER).eq("status", "pending").order("tx_ref", { ascending: false }).limit(20);
+  await Promise.allSettled((data || []).map((r) => fulfilUsdtOrder(admin, r.tx_ref, r.user_id)));
+}
+
+// GET /api/admin/payments  ->  mobile money and USDT payments waiting for approval
 export async function GET() {
   try {
     const { response } = await requireAdmin();
     if (response) return response;
 
-    const { data, error } = await createAdminClient()
+    const admin = createAdminClient();
+    await findUsdtPayments(admin);
+
+    const { data, error } = await admin
       .from("transactions")
       .select("tx_ref, product_key, amount, currency, provider, provider_reference, customer_email")
-      .in("provider", MOMO_PROVIDER_LIST)
+      .in("provider", REVIEWED_PROVIDERS)
       .eq("status", "awaiting_review")
       .order("tx_ref", { ascending: false })
       .limit(100);
@@ -44,8 +57,8 @@ export async function GET() {
     const payments = (data || []).map((row) => ({
       ...row,
       product: PRODUCTS[row.product_key]?.label || row.product_key,
-      network: row.provider === "momo-mtn" ? "MTN" : "Airtel",
-      created_at: new Date(momoCreatedMs(row.tx_ref) || 0).toISOString(),
+      network: NETWORKS[row.provider] || row.provider,
+      created_at: new Date(momoCreatedMs(row.tx_ref) || orderCreatedMs(row.tx_ref) || 0).toISOString(),
     }));
 
     return NextResponse.json({ success: true, payments });
@@ -69,7 +82,7 @@ export async function POST(request) {
     }
 
     const { tx_ref: txRef, action } = body || {};
-    if (!isMomoRef(txRef) || !["approve", "reject"].includes(action)) {
+    if ((!isMomoRef(txRef) && !/^usdt-\d{13}-[0-9a-f]{8}$/.test(String(txRef))) || !["approve", "reject"].includes(action)) {
       return NextResponse.json({ error: "BAD_REQUEST", message: "tx_ref and action (approve or reject) are required." }, { status: 400 });
     }
 
@@ -79,7 +92,7 @@ export async function POST(request) {
       .from("transactions")
       .select("tx_ref, user_id, product_key, status")
       .eq("tx_ref", txRef)
-      .in("provider", MOMO_PROVIDER_LIST)
+      .in("provider", REVIEWED_PROVIDERS)
       .maybeSingle();
 
     if (rowErr) throw rowErr;
