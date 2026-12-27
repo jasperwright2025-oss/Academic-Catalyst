@@ -9,6 +9,8 @@ export const dynamic = "force-dynamic";
 const REQUEST_BUDGET_SECONDS = 270;
 // A stage usually takes 60 to 120 seconds; do not start one with less time than this left.
 const MIN_SECONDS_FOR_ANOTHER_STAGE = 150;
+// Audit steps open and read sources, so they need most of a request.
+const MIN_SECONDS_FOR_AUDIT_STEP = 210;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -39,9 +41,9 @@ export async function POST(request) {
     try {
       for (;;) {
         const outcome = await runNextStage(jobId, origin, { deadlineMs: requestDeadline });
-        if (outcome !== "next") break;
+        if (outcome !== "next" && outcome !== "audit") break;
         const secondsLeft = (requestDeadline - Date.now()) / 1000;
-        if (secondsLeft < MIN_SECONDS_FOR_ANOTHER_STAGE) {
+        if (secondsLeft < (outcome === "audit" ? MIN_SECONDS_FOR_AUDIT_STEP : MIN_SECONDS_FOR_ANOTHER_STAGE)) {
           await kickJob(origin, jobId);
           break;
         }

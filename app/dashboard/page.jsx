@@ -152,7 +152,7 @@ export default function DashboardHome() {
       {job && (
         <section aria-live="polite" className="mt-6 rounded-2xl bg-mint px-6 py-5">
           <div className="flex flex-wrap justify-between gap-2 text-[15px]">
-            <span className="font-bold">Writing your document: {String(job.stage_label || "starting").replace(/^Writing /, "").toLowerCase()}</span>
+            <span className="font-bold">Your document: {String(job.stage_label || "starting").toLowerCase()}</span>
             {job.stage_count ? (
               <span className="font-semibold text-brand-dark">Step {Math.min((job.stage_index ?? 0) + 1, job.stage_count)} of {job.stage_count}</span>
             ) : null}

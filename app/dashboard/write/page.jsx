@@ -101,9 +101,9 @@ function singleOffer(kind, level) {
 }
 
 const MONTHLY_PLANS = [
-  { key: "proposal_architect", name: "Proposal Architect", price: 70, blurb: "5 proposals or draft reviews every month, at any level." },
-  { key: "data_suite", name: "Data Suite", price: 110, blurb: "5 proposals or draft reviews at any level, plus Practice Data Packs." },
-  { key: "consultant_enterprise", name: "Consultant Enterprise", price: 400, blurb: "Unlimited proposals and draft reviews, 3 dissertation drafts a month and practice data, at any level." },
+  { key: "proposal_architect", name: "Proposal Architect", price: PRODUCTS.proposal_architect.amount, blurb: "5 proposals or draft reviews every month, at any level." },
+  { key: "data_suite", name: "Data Suite", price: PRODUCTS.data_suite.amount, blurb: "5 proposals or draft reviews at any level, plus Practice Data Packs." },
+  { key: "consultant_enterprise", name: "Consultant Enterprise", price: PRODUCTS.consultant_enterprise.amount, blurb: "20 proposals or draft reviews, 3 dissertation drafts a month and practice data, at any level." },
 ];
 
 // Whether the user can get a document of this kind and level without paying again.
@@ -121,7 +121,7 @@ function hasCreditFor(credits, kind, level) {
 
 // Monthly allotments, used only to scale the credit gauges.
 const ALLOTMENT = {
-  proposals: { proposal_architect: 5, data_suite: 5 },
+  proposals: { proposal_architect: 5, data_suite: 5, consultant_enterprise: 20 },
   dissertations: { consultant_enterprise: 3 },
 };
 
@@ -1135,7 +1135,7 @@ function printText(title, text) {
 // ---------------------------------------------------------------------------
 // Locked preview: the first pages are readable, the rest is behind an unlock button
 // ---------------------------------------------------------------------------
-function LockedPreview({ text, sections, totalWords, canUseCredit, unlocking, onUnlock, error }) {
+function LockedPreview({ text, sections, totalWords, canUseCredit, unlocking, unlockStep, onUnlock, error }) {
   const shownSections = (sections || []).slice(0, 8);
   const extra = (sections || []).length - shownSections.length;
 
@@ -1161,7 +1161,7 @@ function LockedPreview({ text, sections, totalWords, canUseCredit, unlocking, on
           className="mt-3 w-full rounded-lg bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {unlocking
-            ? "Unlocking..."
+            ? `${unlockStep || "Starting the final audit"}...`
             : canUseCredit
             ? "Unlock the full proposal (uses 1 proposal credit)"
             : "Unlock the full proposal"}
@@ -1203,6 +1203,7 @@ function DocumentModal({ docId, onClose, onUnauthorized, onChanged, onPaywall, c
   const [lockedMeta, setLockedMeta] = useState({ sections: [], totalWords: null });
   const [unlocking, setUnlocking] = useState(false);
   const [unlockError, setUnlockError] = useState("");
+  const [unlockStep, setUnlockStep] = useState("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -1240,7 +1241,7 @@ function DocumentModal({ docId, onClose, onUnauthorized, onChanged, onPaywall, c
     setUnlocking(true);
     setUnlockError("");
     try {
-      const res = await unlockDocument(docId);
+      const res = await unlockDocument(docId, { onProgress: (j) => setUnlockStep(j.stage_label || "") });
       setDoc(res.document);
       setLocked(false);
       onChanged?.();
@@ -1299,6 +1300,7 @@ function DocumentModal({ docId, onClose, onUnauthorized, onChanged, onPaywall, c
               totalWords={lockedMeta.totalWords}
               canUseCredit={canUseCredit}
               unlocking={unlocking}
+              unlockStep={unlockStep}
               onUnlock={unlock}
               error={unlockError}
             />
@@ -1390,6 +1392,7 @@ export default function DashboardPage() {
   const [resultCopied, setResultCopied] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
   const [unlockError, setUnlockError] = useState("");
+  const [unlockStep, setUnlockStep] = useState("");
 
   // Overlays and banners
   const [paywall, setPaywall] = useState(null); // { target, level } or null
@@ -1716,7 +1719,7 @@ export default function DashboardPage() {
     setUnlocking(true);
     setUnlockError("");
     try {
-      const res = await unlockDocument(result.documentId);
+      const res = await unlockDocument(result.documentId, { onProgress: (j) => setUnlockStep(j.stage_label || "") });
       setResult((r) => ({ ...r, locked: false, text: res.document.generated_content, sections: [] }));
       refreshBilling();
       refreshDocs(page, typeFilter);
@@ -2146,7 +2149,7 @@ export default function DashboardPage() {
                     </div>
                   ) : null}
                   <p className="mt-3 text-xs text-brand-dark">
-                    A full document takes about 10 to 20 minutes, because every source is checked. You can leave this
+                    A full document takes about 20 to 40 minutes, because it is written, audited and corrected before you get it. You can leave this
                     page: the work carries on, and the document appears in your history when it is ready.
                   </p>
                 </div>
@@ -2201,6 +2204,7 @@ export default function DashboardPage() {
                       totalWords={result.totalWords}
                       canUseCredit={hasProposalCredit}
                       unlocking={unlocking}
+                      unlockStep={unlockStep}
                       onUnlock={handleUnlockResult}
                       error={unlockError}
                     />

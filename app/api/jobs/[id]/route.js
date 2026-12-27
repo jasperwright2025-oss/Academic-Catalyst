@@ -62,6 +62,7 @@ export async function GET(request, { params }) {
       created_at: job.created_at,
     };
 
+    if (job.status === "held") response.error = job.error;
     if (job.status === "failed") response.error = job.error || "Generation failed. You have not been charged.";
 
     if (job.status === "done" && job.result) {

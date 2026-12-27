@@ -27,9 +27,9 @@ Prices are set in US dollars and shown in Uganda shillings at the current exchan
 
 | Document | Undergraduate | Postgraduate diploma or master's | PhD |
 | --- | --- | --- | --- |
-| Research proposal | UGX 103,000/= ($25), up to 4,000 words | UGX 328,000/= ($80), up to 8,000 words | UGX 410,000/= ($100), up to 12,000 words |
-| Practice Data Pack | UGX 164,000/= ($40) | UGX 554,000/= ($135) | UGX 656,000/= ($160) |
-| Dissertation draft report | UGX 615,000/= ($150), up to 12,000 words | UGX 2,214,000/= ($540), up to 18,000 words | UGX 2,870,000/= ($700), up to 25,000 words |
+| Research proposal | UGX 128,000/= ($31), up to 4,000 words | UGX 365,000/= ($89), up to 8,000 words | UGX 460,000/= ($112), up to 12,000 words |
+| Practice Data Pack | UGX 185,000/= ($45) | UGX 574,000/= ($140) | UGX 677,000/= ($165) |
+| Dissertation draft report | UGX 648,000/= ($158), up to 12,000 words | UGX 2,264,000/= ($552), up to 18,000 words | UGX 2,936,000/= ($716), up to 25,000 words |
 
 A postgraduate diploma is priced and written at the master's level. The word figures are limits for the main body; the cover page, contents, references and appendices are extra. If your institution sets a lower limit, the document follows your institution's limit.
 
@@ -49,6 +49,7 @@ Whatever your level, you get:
 
 - a cover page and the structure your institution expects;
 - references found and checked during writing, in your citation style (APA 7th edition unless you say otherwise), which you still confirm and complete against the published works;
+- a separate audit of the sources and standards before the full document is released, with faults corrected first;
 - a formatted Word document to download and edit.
 
 Dissertation drafts also mark the places where only you can add something, such as your own field experience or your supervisor's comments, with "Your input" notes, and they end with a "Before you submit" checklist.
@@ -76,9 +77,9 @@ A student working on one study usually needs only single purchases. If you prepa
 
 | Plan | Price a month | What it includes |
 | --- | --- | --- |
-| Proposal Architect | $70 | 5 proposals or draft reviews |
-| Data Suite | $110 | 5 proposals or draft reviews, plus Practice Data Packs |
-| Consultant Enterprise | $400 | Unlimited proposals and draft reviews, 3 dissertation drafts a month and practice data |
+| Proposal Architect | $115 | 5 proposals or draft reviews |
+| Data Suite | $155 | 5 proposals or draft reviews, plus Practice Data Packs |
+| Consultant Enterprise | $400 | 20 proposals or draft reviews, 3 dissertation drafts a month and practice data |
 
 ## How to pay
 

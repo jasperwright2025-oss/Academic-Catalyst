@@ -1,16 +1,18 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { spendCredit, refundCredit } from "@/lib/payments/credits";
+import { SUBSCRIPTION_SELECT, canPay } from "@/lib/payments/credits";
+import { normalizeSubscription } from "@/lib/payments/plan";
 import { normaliseLevel } from "@/lib/payments/levels";
-import { logDocumentEvent } from "@/lib/documents/events";
+import { startUnlockAudit, kickJob, ACTIVE_STATUSES } from "@/lib/generation/runner";
 
 export const dynamic = "force-dynamic";
 
 /**
  * POST /api/documents/:id/unlock
- * Spends one proposal credit for the document's level (Consultant Enterprise spends none), moves the saved full text
- * from the locked store into the document, and returns the full document.
+ * Checks that the client has a proposal credit for the document's level (or a plan), then starts the
+ * pre-delivery audit and returns its job_id. When the audit passes, the runner spends the credit and
+ * moves the full text into the document. Nothing is released, and nothing charged, before that.
  * With no credit left it answers PAYWALL_TRIGGERED so the page can open the payment popup.
  */
 export async function POST(request, { params }) {
@@ -75,55 +77,47 @@ export async function POST(request, { params }) {
     }
     const level = normaliseLevel(secret.academic_level);
 
-    // ---------- 3. Spend a credit for this level (a higher level or a plan also covers it) ----------
-    const spent = await spendCredit(admin, user.id, "proposal", level);
-    if (!spent.ok) {
-      if (spent.reason === "NO_CREDIT") {
-        return NextResponse.json(
-          {
-            error: "PAYWALL_TRIGGERED",
-            target: "tier_1",
-            level,
-            message: "Buy a proposal at this level or subscribe to unlock the full document.",
-          },
-          { status: 403 }
-        );
-      }
-      console.error("Unlock credit spend error:", spent.reason, spent.error);
+    // ---------- 3. The client must have a credit for this level (or a plan that covers it) ----------
+    // It is spent when the audited document is released, so a held document costs nothing.
+    const { data: sub } = await admin.from("subscriptions").select(SUBSCRIPTION_SELECT).eq("user_id", user.id).maybeSingle();
+    if (!sub) {
+      return NextResponse.json({ error: "DATABASE_ERROR", message: "Could not verify your credits." }, { status: 500 });
+    }
+    Object.assign(sub, normalizeSubscription(sub));
+    if (!canPay(sub, "proposal", level)) {
       return NextResponse.json(
-        { error: "CONFLICT", message: "Please try again in a moment." },
-        { status: 409 }
+        {
+          error: "PAYWALL_TRIGGERED",
+          target: "tier_1",
+          level,
+          message: "Buy a proposal at this level or subscribe to unlock the full document.",
+        },
+        { status: 403 }
       );
     }
 
-    const refund = () => refundCredit(admin, user.id, spent.column);
-
-    // ---------- 4. Move the full text into the document ----------
-    const { data: unlocked, error: unlockErr } = await admin
-      .from("documents")
-      .update({ generated_content: secret.content, is_unlocked: true })
-      .eq("id", doc.id)
+    // ---------- 4. One document at a time; pressing Unlock again follows the audit already running ----------
+    const { data: active } = await admin
+      .from("generation_jobs")
+      .select("id, action_type, status, input, stage_index, stage_count, stage_label")
       .eq("user_id", user.id)
-      .eq("is_unlocked", false) // a second, simultaneous unlock gets no row and is refunded
-      .select("id");
-
-    if (unlockErr || !unlocked || unlocked.length === 0) {
-      console.error("Unlock update error:", unlockErr);
-      await refund();
-      return NextResponse.json(
-        { error: "DATABASE_ERROR", message: "Could not unlock the document. You have not been charged." },
-        { status: 500 }
-      );
+      .in("status", [...ACTIVE_STATUSES, "held"])
+      .order("created_at", { ascending: false })
+      .limit(10);
+    const same = (active || []).find((j) => j.action_type === "audit_document" && j.input?.document_id === doc.id);
+    if (same) return NextResponse.json({ success: true, job_id: same.id, stage_index: same.stage_index, stage_count: same.stage_count, stage_label: same.stage_label }, { status: 202 });
+    if ((active || []).some((j) => ACTIVE_STATUSES.includes(j.status))) {
+      return NextResponse.json({ error: "CONFLICT", message: "Another document is being written for you. Please unlock this one when it is finished." }, { status: 409 });
     }
 
-    // Locked copy no longer needed (best effort).
-    await admin.from("document_secrets").delete().eq("document_id", String(doc.id));
-    await logDocumentEvent(admin, doc.id, user.id, "unlocked");
-
-    return NextResponse.json({
-      success: true,
-      document: { ...doc, generated_content: secret.content, is_unlocked: true },
-    });
+    // ---------- 5. Start the pre-delivery audit; the document is released when it passes ----------
+    const job = await startUnlockAudit(admin, { userId: user.id, doc, secret, level });
+    if (!job) {
+      return NextResponse.json({ error: "DATABASE_ERROR", message: "Could not start the final checks. You have not been charged." }, { status: 500 });
+    }
+    const origin = new URL(request.url).origin;
+    after(() => kickJob(origin, job.id));
+    return NextResponse.json({ success: true, job_id: job.id, stage_index: job.stage_index, stage_count: job.stage_count, stage_label: job.stage_label }, { status: 202 });
   } catch (error) {
     console.error("Unlock server error:", error);
     return NextResponse.json(
