@@ -1390,6 +1390,8 @@ export default function DashboardPage() {
   const [sample, setSample] = useState("");
   const [whyYou, setWhyYou] = useState("");
   const [whyNow, setWhyNow] = useState("");
+  const [whyThem, setWhyThem] = useState("");
+  const [guidelines, setGuidelines] = useState("");
   const [showGuide, setShowGuide] = useState(false);
   const [uploadedProposal, setUploadedProposal] = useState("");
   const [uploadedFieldData, setUploadedFieldData] = useState("");
@@ -1600,7 +1602,7 @@ export default function DashboardPage() {
     }
 
     const totalBytes = new TextEncoder().encode(
-      [topic, institution, sample, whyYou, whyNow, uploadedProposal, uploadedFieldData, uploadedTranscripts].join("")
+      [topic, institution, guidelines, sample, whyYou, whyThem, whyNow, uploadedProposal, uploadedFieldData, uploadedTranscripts].join("")
     ).length;
     if (totalBytes > MAX_INPUT_BYTES) {
       setGenError(
@@ -1624,10 +1626,12 @@ export default function DashboardPage() {
       project_background: sample.trim(),
     };
     if (projectId) payload.project_id = projectId;
-    if (action === "generate_proposal") {
+    if (action === "generate_proposal" || action === "improve_draft") {
       payload.why_you = whyYou.trim();
+      payload.why_them = whyThem.trim();
       payload.why_now = whyNow.trim();
     }
+    if (action !== "simulate_data" && guidelines.trim()) payload.institution_guidelines = guidelines.trim();
     if (action !== "generate_proposal") payload.uploaded_proposal = uploadedProposal;
     if (action === "improve_draft") payload.upload_permission = hasPermission;
     if (action === "compile_dissertation") {
@@ -1942,6 +1946,35 @@ export default function DashboardPage() {
                 </div>
               </div>
 
+              {action !== "simulate_data" && (
+                <div>
+                  <label htmlFor="institution_guidelines" className="block text-sm font-medium text-slate-700">
+                    Institution guidelines <span className="font-normal text-slate-500">(optional, if available)</span>
+                  </label>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Upload or paste your institution&apos;s guidelines for this document: required sections and their order, page or word
+                    limits, formatting and citation style. They take priority over our defaults. If the file is long, the parts on this
+                    document are enough.
+                  </p>
+                  <FileUpload value={guidelines} onChange={setGuidelines} disabled={generating} label="Upload guidelines" />
+                  <textarea
+                    id="institution_guidelines"
+                    rows={4}
+                    maxLength={30000}
+                    value={guidelines}
+                    onChange={(e) => setGuidelines(e.target.value.slice(0, 30000))}
+                    disabled={generating}
+                    placeholder="For example: the proposal has three chapters, 15 to 25 pages in Times New Roman 12, 1.5 spacing, APA 7th edition; hypotheses in null form."
+                    className={fieldClass}
+                  />
+                  {guidelines.length >= 30000 && (
+                    <p className="mt-1 text-xs text-amber-700">
+                      Only the first 30,000 characters will be used. Keep the parts that apply to this document.
+                    </p>
+                  )}
+                </div>
+              )}
+
               {action !== "generate_proposal" && (
                 <div>
                   <label htmlFor="uploaded_proposal" className="block text-sm font-medium text-slate-700">
@@ -2068,23 +2101,45 @@ export default function DashboardPage() {
                 />
               </div>
 
-              {action === "generate_proposal" && (
-                <div className="grid gap-4 sm:grid-cols-2">
+              {(action === "generate_proposal" || action === "improve_draft") && (
+                <div className="space-y-4">
+                  <p className="text-xs text-slate-600">
+                    Examiners ask three questions of every proposal: why you, why this setting and why now. Answer them in your own
+                    words and the document is built on your answers, not on guesses.
+                  </p>
                   <div>
                     <label htmlFor="why_you" className="block text-sm font-medium text-slate-700">
-                      Why you <span className="font-normal text-slate-500">(optional)</span>
+                      Why me <span className="font-normal text-slate-500">(optional)</span>
                     </label>
                     <p className="mt-1 text-xs text-slate-500">
                       Your own experience, position, access to the study site and reason for doing this study.
                     </p>
                     <textarea
                       id="why_you"
-                      rows={4}
+                      rows={3}
                       maxLength={2000}
                       value={whyYou}
                       onChange={(e) => setWhyYou(e.target.value)}
                       disabled={generating}
-                      placeholder="For example: I have taught this subject for six years and work with the schools in the study area."
+                      placeholder="For example: I am a practising farmer in the study area and have used its extension services for ten years."
+                      className={fieldClass}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="why_them" className="block text-sm font-medium text-slate-700">
+                      Why them <span className="font-normal text-slate-500">(optional)</span>
+                    </label>
+                    <p className="mt-1 text-xs text-slate-500">
+                      What makes this population, community, institution or setting the right one to study, and who will benefit from the answer.
+                    </p>
+                    <textarea
+                      id="why_them"
+                      rows={3}
+                      maxLength={2000}
+                      value={whyThem}
+                      onChange={(e) => setWhyThem(e.target.value)}
+                      disabled={generating}
+                      placeholder="For example: the sub county has hilly and low-lying parishes and one extension officer shared with two other sub counties."
                       className={fieldClass}
                     />
                   </div>
@@ -2097,7 +2152,7 @@ export default function DashboardPage() {
                     </p>
                     <textarea
                       id="why_now"
-                      rows={4}
+                      rows={3}
                       maxLength={2000}
                       value={whyNow}
                       onChange={(e) => setWhyNow(e.target.value)}

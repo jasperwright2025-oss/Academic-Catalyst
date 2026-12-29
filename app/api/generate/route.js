@@ -78,6 +78,8 @@ export async function POST(request) {
       uploaded_field_data,
       why_you, // optional: the researcher's own experience and motivation, for "Why Me"
       why_now, // optional: the researcher's view of why the study is timely, for "Why Now"
+      why_them, // optional: why this population or setting, for "Why Them"
+      institution_guidelines, // optional: the institution's own guidelines, uploaded or pasted
       source_material, // optional: extra papers or notes for a proposal
       uploaded_transcripts, // optional: interview transcripts for a dissertation
     } = body;
@@ -257,6 +259,8 @@ export async function POST(request) {
       project_background: clip(project_background ?? writing_sample, 4000),
       why_you: clip(why_you, 2000),
       why_now: clip(why_now, 2000),
+      why_them: clip(why_them, 2000),
+      institution_guidelines: clip(institution_guidelines, 30000),
       source_material: clip(source_material, 60000),
       uploaded_proposal: String(uploaded_proposal ?? ''),
       uploaded_field_data: String(uploaded_field_data ?? ''),
