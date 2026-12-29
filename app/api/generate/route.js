@@ -8,7 +8,7 @@ import { KIND_FOR_ACTION, normaliseLevel } from '@/lib/payments/levels';
 import { stagesFor } from '@/lib/generation/stages';
 import { kickJob, ACTIVE_STATUSES } from '@/lib/generation/runner';
 import { planningWork } from '@/lib/tools/projectText';
-import { findGuidelines, libraryGuidelinesText } from '@/lib/guidelines/library';
+import { findGuidelines, libraryGuidelinesText, queueGuidelinesReview } from '@/lib/guidelines/library';
 
 // This route only checks the request and starts a background job, so it answers in seconds.
 // The writing itself happens in /api/jobs/run, one stage at a time.
@@ -336,6 +336,8 @@ export async function POST(request) {
         { status: 500 }
       );
     }
+
+    if (!previewMode) await queueGuidelinesReview(admin, { jobId: job.id, input, actionType: action_type });
 
     const origin = new URL(request.url).origin;
     after(() => kickJob(origin, job.id));
