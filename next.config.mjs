@@ -10,6 +10,10 @@ const nextConfig = {
       permanent: true,
     }));
   },
+  // Product cover images for the Selar card listings (29 Dec 2026), readable from selar.com.
+  async headers() {
+    return [{ source: "/selar/:file*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] }];
+  },
 };
 
 export default nextConfig;
