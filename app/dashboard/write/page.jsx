@@ -1392,6 +1392,8 @@ export default function DashboardPage() {
   const [whyNow, setWhyNow] = useState("");
   const [whyThem, setWhyThem] = useState("");
   const [guidelines, setGuidelines] = useState("");
+  const [libraryMatch, setLibraryMatch] = useState(null); // approved guidelines on file for this institution
+  const [useLibrary, setUseLibrary] = useState(true);
   const [showGuide, setShowGuide] = useState(false);
   const [uploadedProposal, setUploadedProposal] = useState("");
   const [uploadedFieldData, setUploadedFieldData] = useState("");
@@ -1446,6 +1448,30 @@ export default function DashboardPage() {
     },
     [goToLogin]
   );
+
+  // Look up approved institution guidelines on file once the client stops typing.
+  useEffect(() => {
+    const name = institution.trim();
+    const act = action === "improve_draft" ? (draftMode === "complete" ? "complete_draft" : "review_draft") : action;
+    if (name.length < 3 || act === "simulate_data") {
+      setLibraryMatch(null);
+      return undefined;
+    }
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/guidelines?institution=${encodeURIComponent(name)}&action=${encodeURIComponent(act)}`);
+        const data = await res.json().catch(() => ({}));
+        if (!cancelled) setLibraryMatch(data?.match || null);
+      } catch {
+        if (!cancelled) setLibraryMatch(null);
+      }
+    }, 600);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [institution, action, draftMode]);
 
   useEffect(() => {
     refreshBilling();
@@ -1632,6 +1658,7 @@ export default function DashboardPage() {
       payload.why_now = whyNow.trim();
     }
     if (action !== "simulate_data" && guidelines.trim()) payload.institution_guidelines = guidelines.trim();
+    if (action !== "simulate_data" && !guidelines.trim() && libraryMatch && useLibrary) payload.use_library_guidelines = true;
     if (action !== "generate_proposal") payload.uploaded_proposal = uploadedProposal;
     if (action === "improve_draft") payload.upload_permission = hasPermission;
     if (action === "compile_dissertation") {
@@ -1948,6 +1975,23 @@ export default function DashboardPage() {
 
               {action !== "simulate_data" && (
                 <div>
+                  {libraryMatch && !guidelines.trim() && (
+                    <div className="mb-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
+                      <label className="flex items-start gap-2">
+                        <input
+                          type="checkbox"
+                          className="mt-1"
+                          checked={useLibrary}
+                          onChange={(e) => setUseLibrary(e.target.checked)}
+                          disabled={generating}
+                        />
+                        <span>
+                          We have {libraryMatch.institution}&apos;s {libraryMatch.document_type} guidelines ({libraryMatch.version_label}) on
+                          file. Use them? Upload yours below only if your programme or school has a newer or different version.
+                        </span>
+                      </label>
+                    </div>
+                  )}
                   <label htmlFor="institution_guidelines" className="block text-sm font-medium text-slate-700">
                     Institution guidelines <span className="font-normal text-slate-500">(optional, if available)</span>
                   </label>

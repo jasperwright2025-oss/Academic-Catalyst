@@ -8,6 +8,7 @@ import { KIND_FOR_ACTION, normaliseLevel } from '@/lib/payments/levels';
 import { stagesFor } from '@/lib/generation/stages';
 import { kickJob, ACTIVE_STATUSES } from '@/lib/generation/runner';
 import { planningWork } from '@/lib/tools/projectText';
+import { findGuidelines, libraryGuidelinesText } from '@/lib/guidelines/library';
 
 // This route only checks the request and starts a background job, so it answers in seconds.
 // The writing itself happens in /api/jobs/run, one stage at a time.
@@ -80,6 +81,7 @@ export async function POST(request) {
       why_now, // optional: the researcher's view of why the study is timely, for "Why Now"
       why_them, // optional: why this population or setting, for "Why Them"
       institution_guidelines, // optional: the institution's own guidelines, uploaded or pasted
+      use_library_guidelines, // optional: use the approved guidelines on file for this institution
       source_material, // optional: extra papers or notes for a proposal
       uploaded_transcripts, // optional: interview transcripts for a dissertation
     } = body;
@@ -280,6 +282,18 @@ export async function POST(request) {
         }),
       },
     };
+
+    // Institution guidelines: the client's own upload wins; otherwise the approved library copy, if asked for.
+    if (input.institution_guidelines) {
+      input.guidelines_source = 'client';
+    } else if (use_library_guidelines && action_type !== 'simulate_data') {
+      const row = await findGuidelines(admin, input.target_institution, action_type);
+      if (row) {
+        input.institution_guidelines = libraryGuidelinesText(row);
+        input.guidelines_source = 'library';
+        input.guidelines_id = row.id;
+      }
+    }
 
     // Drafts: name the document after the draft when no topic is given.
     if (DRAFT_ACTIONS.includes(action_type)) {
