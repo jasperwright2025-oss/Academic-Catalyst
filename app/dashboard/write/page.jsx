@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { cardAvailable, selarLink } from "@/lib/payments/selar";
 import { useRouter } from "next/navigation";
 import {
   generateDocument,
@@ -394,6 +395,206 @@ function UsdtPaymentPanel({ order, onPaid, onBack, onClose, onUnauthorized }) {
               {checking ? "Checking..." : "I have paid, check now"}
             </button>
           )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Card through Selar: pay on the Selar page, then enter the Selar order number (confirmed by us)
+// ---------------------------------------------------------------------------
+function SelarPaymentPanel({ product, onPaid, onBack, onClose, onUnauthorized }) {
+  const [order, setOrder] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [orderNo, setOrderNo] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [state, setState] = useState("awaiting_review");
+
+  useEscape(onClose);
+
+  async function start() {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const res = await startMomoPayment(product.key, "card");
+      setOrder(res);
+      if (res.card_url) window.open(res.card_url, "_blank", "noopener");
+    } catch (err) {
+      if (isUnauthorized(err)) {
+        onUnauthorized();
+        return;
+      }
+      setError(err.message || "Could not start the payment. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submit(event) {
+    event.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await submitMomoTransaction(order.tx_ref, orderNo.trim());
+      setSubmitted(true);
+    } catch (err) {
+      if (isUnauthorized(err)) {
+        onUnauthorized();
+        return;
+      }
+      setError(err.message || "Could not submit the order number. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!submitted || !order) return;
+    let active = true;
+    let timer;
+    const poll = async () => {
+      try {
+        const res = await getMomoPaymentStatus(order.tx_ref);
+        if (!active) return;
+        if (res.state === "paid") {
+          onPaid();
+          return;
+        }
+        if (res.state === "rejected" || res.state === "failed") {
+          setState(res.state);
+          return;
+        }
+      } catch (err) {
+        if (!active) return;
+        if (isUnauthorized(err)) {
+          onUnauthorized();
+          return;
+        }
+      }
+      timer = setTimeout(poll, 15000);
+    };
+    timer = setTimeout(poll, 15000);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submitted, order?.tx_ref]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 sm:items-center sm:p-4" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="card-title"
+        className="max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white p-6 shadow-2xl sm:max-w-lg sm:rounded-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2 id="card-title" className="text-xl font-semibold text-slate-900">
+              Pay by card
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              {product.name}: ${product.price}
+            </p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">
+            ✕
+          </button>
+        </div>
+
+        {!order && (
+          <div className="mt-5 space-y-3 text-sm text-slate-700">
+            <p>
+              Card payments are taken securely by Selar, our card payment partner, in US dollars. The Selar page opens in a new tab.
+              Pay there, then come back here and enter the order number from Selar&apos;s receipt.
+            </p>
+            <button
+              type="button"
+              onClick={start}
+              disabled={busy}
+              className="w-full rounded-lg bg-brand px-4 py-3 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {busy ? "Opening..." : "Open the Selar payment page"}
+            </button>
+          </div>
+        )}
+
+        {order && !submitted && (
+          <form onSubmit={submit} className="mt-5 space-y-3">
+            <p className="text-sm text-slate-700">
+              If the Selar page did not open,{" "}
+              <a href={order.card_url || selarLink(product.key)} target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline">
+                open it here
+              </a>
+              . After paying, enter the order or reference number from Selar&apos;s receipt email.
+            </p>
+            <div>
+              <label htmlFor="selar_order" className="block text-sm font-medium text-slate-700">
+                Selar order number
+              </label>
+              <input
+                id="selar_order"
+                type="text"
+                value={orderNo}
+                onChange={(e) => setOrderNo(e.target.value)}
+                disabled={busy}
+                autoComplete="off"
+                className={fieldClass}
+              />
+            </div>
+            {error && (
+              <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                {error}
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={busy || !orderNo.trim()}
+              className="w-full rounded-lg bg-brand px-4 py-3 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {busy ? "Submitting..." : "I have paid, submit order number"}
+            </button>
+          </form>
+        )}
+
+        {order && submitted && (
+          <div aria-live="polite" className="mt-5">
+            {state === "awaiting_review" ? (
+              <div className="rounded-lg bg-mint px-3 py-3 text-sm text-brand-dark">
+                <p className="font-semibold">Thank you. We are confirming your payment.</p>
+                <p className="mt-1 text-xs">
+                  Card payments through Selar are confirmed by a person, so this can take some time. You can close this window.
+                  Your credits appear on your dashboard as soon as the payment is approved.
+                </p>
+              </div>
+            ) : (
+              <p role="alert" className="rounded-lg bg-red-50 px-3 py-3 text-sm text-red-700">
+                We could not confirm this payment. If you did pay, please contact support and include your Selar order number.
+              </p>
+            )}
+          </div>
+        )}
+
+        {error && !order && (
+          <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+            {error}
+          </p>
+        )}
+
+        <div className="mt-5 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={submitted ? onClose : onBack}
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            {submitted ? "Close" : "Back to options"}
+          </button>
         </div>
       </div>
     </div>
@@ -905,10 +1106,13 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
   const [error, setError] = useState("");
   const [usdtOrder, setUsdtOrder] = useState(null);
   const [momoProduct, setMomoProduct] = useState(null);
+  const [cardProduct, setCardProduct] = useState(null);
 
   useEscape(onClose);
 
-  const effectiveMethod = method;
+  // Card through Selar: single purchases only, once their Selar pages are listed.
+  const selarOn = !SHOW_CARD_PAYMENTS && tab === "once" && products.once.some((p) => cardAvailable(p.key));
+  const effectiveMethod = method === "selar" && !selarOn ? "momo" : method;
 
   async function pay(product) {
     if (busyKey) return;
@@ -917,6 +1121,9 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
     try {
       if (effectiveMethod === "momo") {
         setMomoProduct(product);
+        setBusyKey(null);
+      } else if (effectiveMethod === "selar") {
+        setCardProduct(product);
         setBusyKey(null);
       } else if (effectiveMethod === "crypto") {
         const order = await startUsdtPayment(product.key);
@@ -960,6 +1167,18 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
         product={momoProduct}
         onPaid={onPaid}
         onBack={() => setMomoProduct(null)}
+        onClose={onClose}
+        onUnauthorized={onUnauthorized}
+      />
+    );
+  }
+
+  if (cardProduct) {
+    return (
+      <SelarPaymentPanel
+        product={cardProduct}
+        onPaid={onPaid}
+        onBack={() => setCardProduct(null)}
         onClose={onClose}
         onUnauthorized={onUnauthorized}
       />
@@ -1012,6 +1231,7 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
         {offerOn && (
           <p className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
             Launch offer: half price on your first single purchase. {launchOffer.places_left} of 10 places left.
+            {selarOn ? " Paid by mobile money or USDT; card payments on Selar are at the standard price." : ""}
           </p>
         )}
 
@@ -1056,8 +1276,9 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
         )}
 
         {/* Payment method */}
-        <div role="radiogroup" aria-label="Payment method" className={`mt-4 grid gap-3 ${SHOW_CARD_PAYMENTS ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+        <div role="radiogroup" aria-label="Payment method" className={`mt-4 grid gap-3 ${SHOW_CARD_PAYMENTS || selarOn ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
           {SHOW_CARD_PAYMENTS && methodTile("card", "Card", "Visa and Mastercard, paid in US dollars.", false)}
+          {selarOn && methodTile("selar", "Card (Visa or Mastercard)", "Paid in US dollars on Selar, then confirmed by us.", false)}
           {methodTile("momo", "MTN or Airtel Mobile Money", "Send to our number, then confirm with your transaction ID.", false)}
           {methodTile("crypto", "Crypto (USDT)", "Send USDT on the TRON (TRC20) network. Confirmed automatically.", false)}
         </div>
@@ -1087,7 +1308,7 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
                 )}
                 <h3 className="text-sm font-semibold text-slate-900">{product.name}</h3>
                 <p className="mt-2 text-3xl font-bold text-slate-900">
-                  {offerOn && tab === "once" ? (
+                  {offerOn && tab === "once" && effectiveMethod !== "selar" ? (
                     <>
                       ${launchPriceUsd(product.price)}{" "}
                       <span className="text-base font-normal text-slate-400 line-through">${product.price}</span>
@@ -1101,10 +1322,10 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
                 <button
                   type="button"
                   onClick={() => pay(product)}
-                  disabled={Boolean(busyKey)}
+                  disabled={Boolean(busyKey) || (effectiveMethod === "selar" && !cardAvailable(product.key))}
                   className="mt-4 rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {busyKey === product.key ? "Redirecting..." : `Pay $${offerOn && tab === "once" ? launchPriceUsd(product.price) : product.price}`}
+                  {busyKey === product.key ? "Redirecting..." : `Pay $${offerOn && tab === "once" && effectiveMethod !== "selar" ? launchPriceUsd(product.price) : product.price}`}
                 </button>
               </div>
             );
@@ -1122,7 +1343,7 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
         <p className="mt-4 text-xs text-slate-500">
           {SHOW_CARD_PAYMENTS
             ? "Prices are in USD. Cards open a secure hosted payment page. Mobile money is paid in Uganda shillings and confirmed by us. USDT payments are confirmed on the blockchain."
-            : "Prices are in USD. Mobile money is paid in Uganda shillings and confirmed by us. USDT payments are confirmed on the blockchain."}
+            : `Prices are in USD. Mobile money is paid in Uganda shillings and confirmed by us. USDT payments are confirmed on the blockchain.${selarOn ? " Card payments are taken by Selar in US dollars and confirmed by us." : ""}`}
         </p>
       </div>
     </div>

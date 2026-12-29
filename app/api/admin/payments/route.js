@@ -8,7 +8,7 @@ import { MOMO_PROVIDER_LIST, isMomoRef, momoCreatedMs } from "@/lib/payments/mom
 import { USDT_PROVIDER, fulfilUsdtOrder, orderCreatedMs } from "@/lib/payments/usdt";
 
 const REVIEWED_PROVIDERS = [...MOMO_PROVIDER_LIST, USDT_PROVIDER];
-const NETWORKS = { "momo-mtn": "MTN", "momo-airtel": "Airtel", [USDT_PROVIDER]: "USDT" };
+const NETWORKS = { "momo-mtn": "MTN", "momo-airtel": "Airtel", "selar-card": "Card (Selar)", [USDT_PROVIDER]: "USDT" };
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

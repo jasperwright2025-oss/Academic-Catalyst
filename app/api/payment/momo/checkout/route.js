@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PRODUCTS } from "@/lib/payments/catalog";
 import { chargeUsd } from "@/lib/payments/launchOffer";
+import { selarLink } from "@/lib/payments/selar";
 import {
   MOMO_PROVIDERS,
   MOMO_PROVIDER_LIST,
@@ -47,8 +48,16 @@ export async function POST(request) {
       return NextResponse.json({ error: "BAD_REQUEST", message: "Unknown product or network." }, { status: 400 });
     }
 
-    const config = momoConfig(network);
-    const rate = ugxPerUsd();
+    const isCard = network === "card";
+    const cardUrl = isCard ? selarLink(body.product_key) : "";
+    if (isCard && (!cardUrl || product.type !== "one_off")) {
+      return NextResponse.json(
+        { error: "BAD_REQUEST", message: "Card payment is not available for this product. Please choose mobile money or USDT." },
+        { status: 400 }
+      );
+    }
+    const config = isCard ? { number: "", name: "" } : momoConfig(network);
+    const rate = isCard ? 1 : ugxPerUsd();
     if (!config || !rate) {
       console.error("Mobile money is not configured (number or UGX_PER_USD missing):", network);
       return NextResponse.json(
@@ -77,16 +86,17 @@ export async function POST(request) {
       );
     }
 
-    const { amount: usd } = await chargeUsd(admin, user.id, body.product_key);
-    const amountUgx = ugxAmount(usd, rate);
+    // Selar charges the fixed standard price listed there, so card orders are recorded at that price.
+    const usd = isCard ? product.amount : (await chargeUsd(admin, user.id, body.product_key)).amount;
+    const amountUgx = isCard ? null : ugxAmount(usd, rate);
     const txRef = makeMomoRef();
 
     const { error: insertErr } = await admin.from("transactions").insert({
       user_id: user.id,
       tx_ref: txRef,
       product_key: body.product_key,
-      amount: amountUgx,
-      currency: "UGX",
+      amount: isCard ? usd : amountUgx,
+      currency: isCard ? "USD" : "UGX",
       status: "pending",
       provider: MOMO_PROVIDERS[network],
       customer_email: (user.email || "").toLowerCase(),
@@ -104,6 +114,8 @@ export async function POST(request) {
       number: config.number,
       name: config.name,
       amount_ugx: amountUgx,
+      amount_usd: isCard ? usd : null,
+      card_url: cardUrl || null,
       reference: txRef.slice(-8).toUpperCase(),
     });
   } catch (error) {

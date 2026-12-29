@@ -78,20 +78,22 @@ export async function POST(request) {
     const row = updated[0];
     const to = process.env.ALERT_EMAIL || adminEmails()[0];
     if (to) {
-      const network = row.provider === "momo-mtn" ? "MTN" : "Airtel";
+      const network = row.provider === "momo-mtn" ? "MTN" : row.provider === "selar-card" ? "Card (Selar)" : "Airtel";
       await sendEmail({
         to,
         subject: `[Academic Catalyst] Payment waiting for approval: ${row.currency} ${row.amount} (${network})`,
         text: [
-          "A customer has submitted a mobile money payment and is waiting for access.",
+          row.provider === "selar-card"
+            ? "A customer has paid by card on Selar and is waiting for access. Check the sale in your Selar dashboard or sales email."
+            : "A customer has submitted a mobile money payment and is waiting for access.",
           "",
           `Order: ${row.tx_ref}`,
           `Product: ${row.product_key}`,
           `Amount: ${row.currency} ${row.amount}`,
           `Network: ${network}`,
-          `Transaction ID given: ${transactionId}`,
+          `${row.provider === "selar-card" ? "Selar order number" : "Transaction ID"} given: ${transactionId}`,
           "",
-          "Check the money arrived on the merchant line, then approve or reject it here:",
+          row.provider === "selar-card" ? "Check the sale on Selar, then approve or reject it here:" : "Check the money arrived on the merchant line, then approve or reject it here:",
           "https://academic-catalyst.app/admin/payments",
         ].join("\n"),
       }).catch(() => false);
