@@ -27,7 +27,9 @@ import {
   isRateLimited,
   PAYWALL_OFFERS,
   listProjects,
+  trackWhatsappClick,
 } from "@/lib/api/client";
+import { whatsappHref } from "@/lib/site/content";
 import FileUpload from "@/components/app/FileUpload";
 import ReportLink from "@/components/app/ReportLink";
 import { splitClarity } from "@/lib/documents/clarity";
@@ -1397,6 +1399,18 @@ function LockedPreview({ text, sections, totalWords, canUseCredit, unlocking, un
             ? "Unlock the full proposal (uses 1 proposal credit)"
             : "Unlock the full proposal"}
         </button>
+        <p className="mt-2 text-center text-xs text-brand-dark">
+          Questions before you pay?{" "}
+          <a
+            href={whatsappHref("Hello, I have a question about my proposal preview.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsappClick("locked_preview")}
+            className="font-semibold underline hover:text-brand"
+          >
+            Message us on WhatsApp
+          </a>
+        </p>
       </div>
 
       <div className="relative mt-4 overflow-hidden rounded-lg bg-white">
