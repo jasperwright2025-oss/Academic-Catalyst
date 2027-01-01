@@ -1,7 +1,30 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { AI_PAUSED_MESSAGE } from "@/lib/generation/aiLimit";
+import { Anthropic } from "@anthropic-ai/sdk";
+import { AI_PAUSED_MESSAGE, isAiLimitError } from "@/lib/generation/aiLimit";
 import { LEGAL } from "@/lib/legal";
+
+// A one-token request to the smallest model (Simon's Yes, 1 Jan 2027), so a usage limit or an empty
+// credit balance shows as "down" within minutes. Kept for 15 minutes per server instance: well under
+// USD 0.05 a month. AI_PROBE_MODEL overrides the model.
+let aiProbe = { at: 0, value: null };
+async function aiReachable() {
+  if (aiProbe.value && Date.now() - aiProbe.at < 15 * 60 * 1000) return aiProbe.value;
+  let value = "ok";
+  try {
+    const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 8000, maxRetries: 0 });
+    await anthropic.messages.create({
+      model: process.env.AI_PROBE_MODEL || "claude-haiku-5-5",
+      max_tokens: 1,
+      messages: [{ role: "user", content: "." }],
+    });
+  } catch (err) {
+    value = isAiLimitError(err) ? "stopped: AI usage limit or credit reached" : "error";
+    console.error("AI probe error:", err?.status, String(err?.error?.error?.message || err?.message || "").slice(0, 200));
+  }
+  aiProbe = { at: Date.now(), value };
+  return value;
+}
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 20;
@@ -63,6 +86,7 @@ export async function GET() {
   }
 
   const literaturePromise = openAlexReachable();
+  const aiPromise = process.env.ANTHROPIC_API_KEY ? aiReachable() : Promise.resolve("error");
 
   let databaseOk = false;
   try {
@@ -110,6 +134,11 @@ export async function GET() {
 
   checks.literature_search = await literaturePromise;
   if (checks.literature_search !== "ok") warnings.push("literature_search");
+
+  const ai = await aiPromise;
+  checks.ai_probe = ai;
+  if (ai.startsWith("stopped")) checks.ai_writing = "stopped: AI usage limit reached";
+  else if (ai !== "ok") warnings.push("ai_probe");
 
   const down = !databaseOk || missing.length > 0 || String(checks.ai_writing || "").startsWith("stopped");
   const status = down ? "down" : warnings.length ? "degraded" : "ok";
