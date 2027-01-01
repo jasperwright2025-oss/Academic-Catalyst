@@ -28,7 +28,17 @@ export async function POST(request) {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${origin}/api/auth/callback?next=/reset-password`,
     });
-    if (error) console.error("Password reset email error:", error.status, error.message);
+    if (error) {
+      console.error("Password reset email error:", error.status, error.message);
+      // A malformed address is a typing mistake, not a question of whether an account exists,
+      // so saying so reveals nothing and stops the page promising a link that will never come.
+      if (error.status === 400 && /invalid format|validate email/i.test(String(error.message || ""))) {
+        return NextResponse.json(
+          { error: "BAD_REQUEST", message: "That email address does not look right. Please check it and try again." },
+          { status: 400 }
+        );
+      }
+    }
   } catch (err) {
     console.error("Password reset route error:", err);
   }
