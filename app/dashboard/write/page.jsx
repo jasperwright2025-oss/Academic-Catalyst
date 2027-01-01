@@ -1,5 +1,7 @@
 "use client";
 
+import Markdown from "@/components/app/Markdown";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cardAvailable, selarLink } from "@/lib/payments/selar";
 import { useRouter } from "next/navigation";
@@ -1368,6 +1370,13 @@ function printText(title, text) {
 // ---------------------------------------------------------------------------
 // Locked preview: the first pages are readable, the rest is behind an unlock button
 // ---------------------------------------------------------------------------
+// The cover-page lines (title, prepared by, institution...) add nothing to a preview: start at the first section heading.
+function previewBody(text) {
+  const t = String(text || "");
+  const at = t.search(/^#{2,3}\s/m);
+  return at > 0 ? t.slice(at) : t;
+}
+
 function LockedPreview({ text, sections, totalWords, canUseCredit, unlocking, unlockStep, onUnlock, error }) {
   const shownSections = (sections || []).slice(0, 8);
   const extra = (sections || []).length - shownSections.length;
@@ -1414,8 +1423,10 @@ function LockedPreview({ text, sections, totalWords, canUseCredit, unlocking, un
       </div>
 
       <div className="relative mt-4 overflow-hidden rounded-lg bg-white">
-        <div className="max-h-96 select-none overflow-hidden whitespace-pre-wrap p-4 text-sm leading-relaxed text-slate-800" onCopy={(e) => e.preventDefault()}>
-          {text}
+        {/* Formatted, and scrollable, so the reader can see the introduction and objectives the preview promises
+            (1 Jan 2027: the box showed only the cover-page lines, as raw Markdown). */}
+        <div className="answer-body max-h-[32rem] select-none overflow-y-auto p-4 pb-16 text-sm" onCopy={(e) => e.preventDefault()}>
+          <Markdown text={previewBody(text)} />
         </div>
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
