@@ -1282,7 +1282,7 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
           {SHOW_CARD_PAYMENTS && methodTile("card", "Card", "Visa and Mastercard, paid in US dollars.", false)}
           {selarOn && methodTile("selar", "Card (Visa or Mastercard)", "Paid in US dollars on Selar, then confirmed by us.", false)}
           {methodTile("momo", "MTN or Airtel Mobile Money", "Send to our number, then confirm with your transaction ID.", false)}
-          {methodTile("crypto", "Crypto (USDT)", "Send USDT on the TRON (TRC20) network. Confirmed automatically.", false)}
+          {methodTile("crypto", "Crypto (USDT)", "Send USDT on the TRON (TRC20) network, then confirmed by us.", false)}
         </div>
         {tab === "monthly" && (
           <p className="mt-2 text-xs text-slate-500">
@@ -1344,8 +1344,8 @@ function PaywallModal({ target, level, launchOffer, onClose, onUnauthorized, onP
 
         <p className="mt-4 text-xs text-slate-500">
           {SHOW_CARD_PAYMENTS
-            ? "Prices are in USD. Cards open a secure hosted payment page. Mobile money is paid in Uganda shillings and confirmed by us. USDT payments are confirmed on the blockchain."
-            : `Prices are in USD. Mobile money is paid in Uganda shillings and confirmed by us. USDT payments are confirmed on the blockchain.${selarOn ? " Card payments are taken by Selar in US dollars and confirmed by us." : ""}`}
+            ? "Prices are in USD. Cards open a secure hosted payment page. Mobile money is paid in Uganda shillings and confirmed by us. USDT payments are found on the blockchain and confirmed by us."
+            : `Prices are in USD. Mobile money is paid in Uganda shillings and confirmed by us. USDT payments are found on the blockchain and confirmed by us.${selarOn ? " Card payments are taken by Selar in US dollars and confirmed by us." : ""}`}
         </p>
       </div>
     </div>
