@@ -18,6 +18,10 @@ export default function HelpPage() {
   return (
     <main className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-10">
       <h1 className="font-serif text-4xl font-medium tracking-tight">Help</h1>
+      <p className="mt-4 rounded-2xl border border-line bg-white p-5 text-ink-soft">
+        New here? The <Link href="/guide" className="font-semibold text-brand">step-by-step user guide</Link> shows every
+        screen, with an example of what to type at each step.
+      </p>
       <div className="mt-8">
         <SupportForm />
       </div>

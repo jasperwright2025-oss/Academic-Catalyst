@@ -32,6 +32,7 @@ export default function SiteFooter() {
           title="Company"
           items={[
             ["Pricing", "/pricing"],
+            ["User guide", "/guide"],
             ["Blog", "/blog"],
             ["Responsible use", "/responsible-use"],
             ["Privacy Policy", "/privacy"],
