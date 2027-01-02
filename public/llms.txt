@@ -15,4 +15,4 @@
 - [All guides](https://academic-catalyst.app/blog)
 
 ## Paid
-- [Pricing](https://academic-catalyst.app/pricing): research proposals, draft reviews, practice data packs and dissertation draft reports, each checked by a separate reviewer before release.
+- [Pricing](https://academic-catalyst.app/pricing): research proposals, draft reviews, practice data packs and dissertation draft reports, each checked by an automated second review of the sources, quotations and standards before release.
