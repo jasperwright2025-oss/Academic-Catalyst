@@ -1,12 +1,15 @@
 ---
-title: Sampling techniques in research, with examples for your proposal
-description: The main sampling techniques, when to use each, three worked examples and a paragraph you can adapt to justify your sampling in a proposal.
+title: Sampling methods in research, with examples: which one to choose
+description: Sampling methods with examples: random, stratified, cluster, purposive and more, when to use each, and a paragraph you can adapt to justify your choice.
 date: 2026-12-14
 tool: methodology
 tags: methodology, sampling, proposal
 draft: false
 ---
 "Why simple random sampling?" It is a short question at a proposal defence, and a surprising number of students have no answer beyond "it is the most common one".
+
+> Need the number now? Use our [free sample size calculator](/sample-size-calculator): Krejcie and Morgan, Cochran and Yamane, with the working shown and the full table.
+
 
 They are not alone. A 2025 review of 139 master's theses and doctoral dissertations at an open-distance university in Africa found at least one clear methodological error in 57 of them (41.0%). Only 40.4% used sampling techniques or experimental designs correctly, and the sample size was justified in just 14 of 128 (10.9%). One error the authors name directly: "the use of a simple random sampling technique despite the heterogeneous population units" ([Debusho et al., 2025, *PLOS ONE*](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11957269/)). Closer to home, a review of 200 master's dissertations at the University of Dar es Salaam reports that students "found difficulties in describing the relationship between the proposed methodology and their study" ([*Postgraduate Students' Common Errors in Writing Education Studies Dissertations*](https://journals.udsm.ac.tz/index.php/lj/article/view/6578)).
 

@@ -1,6 +1,6 @@
 ---
-title: General vs specific objectives in research, with worked examples
-description: The difference between general and specific objectives, how many you need, two worked examples and a quick test to run before you show your supervisor.
+title: General objective and specific objectives: the difference, with examples
+description: General and specific objectives explained simply: what each one is, how many specific objectives you need, two examples you can adapt and a five-point test.
 date: 2026-12-21
 tool: smart-objectives
 tags: objectives, proposal, research questions
