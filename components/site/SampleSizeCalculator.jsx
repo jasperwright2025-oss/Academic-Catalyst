@@ -62,7 +62,7 @@ export default function SampleSizeCalculator() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-sm text-ink-soft">All three assume simple random selection and a proportion of 0.5 (the safest choice when you have no estimate). Cluster or multi-stage samples need a larger figure, and interviews need a different approach (saturation).</p>
+          <p className="mt-4 text-sm text-ink-soft">{confidence !== 95 ? "Yamane\u2019s formula is fixed at 95% confidence, so it is shown only at 95%. " : ""}These formulas assume simple random selection and a proportion of 0.5 (the safest choice when you have no estimate). Cluster or multi-stage samples need a larger figure, and interviews need a different approach (saturation).</p>
         </div>
       )}
     </div>
