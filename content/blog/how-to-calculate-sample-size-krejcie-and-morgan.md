@@ -1,12 +1,15 @@
 ---
-title: How to calculate sample size with Krejcie and Morgan (worked examples)
-description: Work out your sample size with the Krejcie and Morgan formula, step by step, with two worked examples, a quick table and how to write it up in your methodology.
+title: Krejcie and Morgan sample size: formula, table and free calculator
+description: How to use Krejcie and Morgan (1970): the formula, the table, two worked examples, a free sample size calculator and how to write it up in your methodology.
 date: 2026-11-23
 tool: methodology
 tags: methodology, sampling, proposal
 draft: false
 ---
 "How did you get this number?" It is one of the questions supervisors ask most often about a methodology chapter, and one of the easiest to get wrong. Many students copy a sample size from a past dissertation, or pick a round number like 100, and then cannot defend it at the proposal hearing.
+
+> Need the number now? Use our [free sample size calculator](/sample-size-calculator): Krejcie and Morgan, Cochran and Yamane, with the working shown and the full table.
+
 
 Delays like this add up. A 2025 review of research supervision in Uganda reports that, of 3,110 postgraduate students registered at Makerere University in 2016, only 1,310 (42%) completed on time, and it lists "lack of proper guidance by supervisors" among the challenges master's students face ([Turyamureeba, 2025, *East African Journal of Education Studies*](https://www.journals.eanso.org/index.php/eajes/article/download/2969/3578)). University guidelines expect you to show your working: the [UTAMU proposal and dissertation guidelines](https://utamu.ac.ug/wp-content/uploads/2024/02/Guidelines-for-Proposal-and-Dissertation-at-UTAMU.pdf), for example, give sample-size determination its own section in the methodology.
 

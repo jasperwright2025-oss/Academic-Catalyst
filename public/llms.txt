@@ -1,0 +1,18 @@
+# Academic Catalyst
+
+> Research planning, review and learning tools built by research practitioners, for researchers, research trainers and lecturers, supervisors, consultants and students.
+
+## Free tools
+- [Sample size calculator](https://academic-catalyst.app/sample-size-calculator): Krejcie and Morgan, Cochran and Yamane, with the working shown and the full Krejcie and Morgan table. No sign-up.
+- [Topic Validator](https://academic-catalyst.app/tools/topic-validator): checks a research topic for clarity, originality, relevance and feasibility.
+- [SMART Objectives Builder](https://academic-catalyst.app/tools/smart-objectives): a general objective and specific objectives, each checked against SMART.
+- [Literature review assistant](https://academic-catalyst.app/tools/literature-review) and [Methodology Builder](https://academic-catalyst.app/tools/methodology).
+
+## Guides
+- [Krejcie and Morgan sample size: formula, table and calculator](https://academic-catalyst.app/blog/how-to-calculate-sample-size-krejcie-and-morgan)
+- [Sampling methods in research, with examples](https://academic-catalyst.app/blog/sampling-techniques-in-research-with-examples)
+- [General objective and specific objectives, with examples](https://academic-catalyst.app/blog/difference-between-general-and-specific-objectives-in-research)
+- [All guides](https://academic-catalyst.app/blog)
+
+## Paid
+- [Pricing](https://academic-catalyst.app/pricing): research proposals, draft reviews, practice data packs and dissertation draft reports, each checked by a separate reviewer before release.
